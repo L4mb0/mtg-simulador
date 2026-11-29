@@ -256,7 +256,9 @@ DECKS["Blor física 28/11"] = swap_many(DECKS["Blor física 27/11b"], ["Gemhide 
 # 28/11 noche (Juan): Strong Back por Satyr Grovedancer, Fireshrieker por Thrashing Brontodon, Beast Within por Wild Onslaught.
 DECKS["Blor física 28/11b"] = swap_many(DECKS["Blor física 28/11"],
     ["Satyr Grovedancer", "Thrashing Brontodon", "Wild Onslaught"], ["Strong Back", "Fireshrieker", "Beast Within"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 28/11b"],
+# 29/11 (Juan): Inspiring Statuary por Elvish Rejuvenator (no le gusta mandar 4 cartas al fondo); −0,3 en B2.
+DECKS["Blor física 29/11"] = swap_many(DECKS["Blor física 28/11b"], ["Elvish Rejuvenator"], ["Inspiring Statuary"])
+DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 29/11"],
     ["Heroic Intervention", "Pollenbright Druid", "Conqueror's Flail",
      "Traverse the Outlands", "Coalition Relic", "Mind Stone", "Study Hall"],
     ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
@@ -273,7 +275,7 @@ DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
      "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
 DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
     ["Twitching Doll", "Oasis Gardener", "Moss Diamond",
-     "Fertilid", "Elvish Rejuvenator", "Prey Upon", "Rabid Bite"],
+     "Fertilid", "Inspiring Statuary", "Prey Upon", "Rabid Bite"],
     ["Rampant Growth", "Nature's Lore", "Utopia Sprawl",
      "Fyndhorn Elves", "Primal Bellow", "Basilisk Collar", "Belt of Giant Strength"])
 DECKS["Blor física paso 5"] = swap_many(DECKS["Blor física paso 4"],
