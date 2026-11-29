@@ -699,6 +699,10 @@ class Game:
                 self.Cl += 2
             elif r == "GG":
                 self.W += 2
+        # Inspiring Statuary (28/11): improvise. Cada artefacto que no es roca paga {1} de un hechizo no artefacto.
+        # Aproximación: la mitad de esos artefactos como maná incoloro (no sirve para equipar ni para artefactos).
+        if any(a["name"] == "Inspiring Statuary" for a in self.arts):
+            self.Cl += (sum(1 for a in self.arts if not C[a["name"]].get("rock")) + len(self.equips)) // 2
         for c in self.cres:
             if c.sick or c.tapped:
                 continue

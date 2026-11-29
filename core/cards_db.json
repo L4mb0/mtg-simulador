@@ -8289,6 +8289,22 @@
 "Creature"
 ]
 },
+"Inspiring Statuary": {
+"color_identity": "",
+"generic": 3,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{3}",
+"mv": 3,
+"name": "Inspiring Statuary",
+"oracle": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)",
+"pips": {},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Artifact"
+]
+},
 "Instill Energy": {
 "color_identity": "G",
 "generic": 0,

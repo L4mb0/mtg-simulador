@@ -326,6 +326,7 @@ card("Studious First-Year")        # {G} 1/1, entra "prepared": luego se puede l
 card("Gemhide Sliver")
 card("Coalition Relic")
 card("Mind Stone")
+card("Inspiring Statuary")                                  # improvise para hechizos no artefacto (28/11)
 card("Scuttlemutt")
 
 # --- 16/11: bulk de Juan (textos de Forge/Oracle) ---
