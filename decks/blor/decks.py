@@ -248,9 +248,11 @@ DECKS["Blor física 27/11"] = swap_many(DECKS["Blor física + Gorma"],
     ["Helm of Awakening", "Efflorescence"], ["Buster Sword", "Hydra's Growth"])
 # 27/11 23:00 (Juan consiguió Harmonize): la metió por Goobbue Gardener (+0,6 en B2; por Heroic era +1,1).
 DECKS["Blor física 27/11b"] = swap_many(DECKS["Blor física 27/11"], ["Goobbue Gardener"], ["Harmonize"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 27/11b"],
+# 28/11 (Juan consiguió Kodama's Reach): entra por Gemhide Sliver (+0,9 en B2).
+DECKS["Blor física 28/11"] = swap_many(DECKS["Blor física 27/11b"], ["Gemhide Sliver"], ["Kodama's Reach"])
+DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 28/11"],
     ["Heroic Intervention", "Pollenbright Druid", "Conqueror's Flail",
-     "Wild Onslaught", "Gemhide Sliver", "Satyr Grovedancer", "Study Hall"],
+     "Wild Onslaught", "Coalition Relic", "Satyr Grovedancer", "Study Hall"],
     ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
      "Rishkar's Expertise", "Thickest in the Thicket", "Court of Garenbrig", "War Room"])
 DECKS["Blor física paso 2"] = swap_many(DECKS["Blor física paso 1"],
@@ -264,9 +266,9 @@ DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
     ["Bone Sabres", "Staff of Titania", "Fireshrieker", "Strong Back",
      "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
 DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
-    ["Twitching Doll", "Oasis Gardener", "Coalition Relic", "Moss Diamond",
+    ["Twitching Doll", "Oasis Gardener", "Moss Diamond",
      "Fertilid", "Elvish Rejuvenator", "Prey Upon", "Rabid Bite"],
-    ["Rampant Growth", "Nature's Lore", "Kodama's Reach", "Utopia Sprawl",
+    ["Rampant Growth", "Nature's Lore", "Utopia Sprawl",
      "Fyndhorn Elves", "Primal Bellow", "Basilisk Collar", "Belt of Giant Strength"])
 DECKS["Blor física paso 5"] = swap_many(DECKS["Blor física paso 4"],
     ["Toski, Bearer of Secrets", "Thought Vessel", "Skullclamp", "Path of Ancestry"],
