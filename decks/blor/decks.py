@@ -236,13 +236,16 @@ DECKS["Blor física armada"] = swap_many(DECKS["Blor física 3 + 13 Forest"],
     ["Millikin", "Potioner's Trove", "Colossal Dreadmaw", "Emergent Growth"],
     ["Heroic Intervention", "Gemhide Sliver", "Run Over", "Helm of Awakening"])
 
+# Blor 1.9 (29/11, aprobada por Juan): Yavimaya fuera (en mono-verde solo hace Forest a las tierras utilitarias; ~0), un Forest en su lugar.
+DECKS["Blor 1.9"] = swap_many(DECKS["Blor 1.8"], ["Yavimaya, Cradle of Growth"], ["Forest"])
+
 # Plan por fases de la física armada hacia 1.8 (27/11). Cada paso parte del anterior.
 # 27/11 (aprobado por Juan): 3 cartas verdes que salieron de Gorma entran gratis a la física.
 DECKS["Blor física + Gorma"] = swap_many(DECKS["Blor física armada"],
     ["Elfhame Druid", "Tanglespan Lookout", "Run Over"],
     ["Twitching Doll", "Selvala, Heart of the Wilds", "Traverse the Outlands"])
 # Plan v2 (27/11, Juan: "el primer paso enfocado en card draw"). Mismos ins/outs que el plan del 27/11,
-# reordenados: el robo va primero. El paso 8 = Blor 1.8.
+# reordenados: el robo va primero. El paso 8 = Blor 1.9 (1.8 sin Yavimaya).
 # 27/11 noche (Juan): Buster Sword (suya) por Helm of Awakening y Hydra's Growth (encontrada) por Efflorescence.
 DECKS["Blor física 27/11"] = swap_many(DECKS["Blor física + Gorma"],
     ["Helm of Awakening", "Efflorescence"], ["Buster Sword", "Hydra's Growth"])
@@ -283,5 +286,5 @@ DECKS["Blor física paso 7"] = swap_many(DECKS["Blor física paso 6"],
     ["Zopandrel, Hunger Dominus", "Access Tunnel", "Command Tower", "Forest", "Roiling Canopy", "Forest"],
     ["Commander's Plate", "Talon Gates of Madara", "Dryad Arbor", "Reliquary Tower", "Witch's Clinic", "Rogue's Passage"])
 DECKS["Blor física paso 8"] = swap_many(DECKS["Blor física paso 7"],
-    ["Forest", "Forest", "Forest"],
-    ["Nykthos, Shrine to Nyx", "Boseiju, Who Endures", "Yavimaya, Cradle of Growth"])
+    ["Forest", "Forest"],
+    ["Nykthos, Shrine to Nyx", "Boseiju, Who Endures"])
