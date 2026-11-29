@@ -250,20 +250,23 @@ DECKS["Blor física 27/11"] = swap_many(DECKS["Blor física + Gorma"],
 DECKS["Blor física 27/11b"] = swap_many(DECKS["Blor física 27/11"], ["Goobbue Gardener"], ["Harmonize"])
 # 28/11 (Juan consiguió Kodama's Reach): entra por Gemhide Sliver (+0,9 en B2).
 DECKS["Blor física 28/11"] = swap_many(DECKS["Blor física 27/11b"], ["Gemhide Sliver"], ["Kodama's Reach"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 28/11"],
+# 28/11 noche (Juan): Strong Back por Satyr Grovedancer, Fireshrieker por Thrashing Brontodon, Beast Within por Wild Onslaught.
+DECKS["Blor física 28/11b"] = swap_many(DECKS["Blor física 28/11"],
+    ["Satyr Grovedancer", "Thrashing Brontodon", "Wild Onslaught"], ["Strong Back", "Fireshrieker", "Beast Within"])
+DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 28/11b"],
     ["Heroic Intervention", "Pollenbright Druid", "Conqueror's Flail",
-     "Wild Onslaught", "Coalition Relic", "Satyr Grovedancer", "Study Hall"],
+     "Traverse the Outlands", "Coalition Relic", "Mind Stone", "Study Hall"],
     ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
      "Rishkar's Expertise", "Thickest in the Thicket", "Court of Garenbrig", "War Room"])
 DECKS["Blor física paso 2"] = swap_many(DECKS["Blor física paso 1"],
     ["Mammoth Growth", "Bestow Greatness", "Flourishing Strike", "Drover of the Mighty",
-     "Adventurous Impulse", "Mind Stone", "World War Hulk"],
+     "Adventurous Impulse", "World War Hulk"],
     ["Level Up", "Lion Umbra", "Forgotten Ancient", "Short Bow",
-     "Bugenhagen, Wise Elder", "Beast Within", "Nature's Claim"])
+     "Bugenhagen, Wise Elder", "Nature's Claim"])
 DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
-    ["Selvala, Heart of the Wilds", "Colossus Hammer", "Traverse the Outlands", "Thrashing Brontodon",
+    ["Selvala, Heart of the Wilds", "Colossus Hammer",
      "Silken Strength", "Stony Strength", "Hexhaven Invigorator"],
-    ["Bone Sabres", "Staff of Titania", "Fireshrieker", "Strong Back",
+    ["Bone Sabres", "Staff of Titania",
      "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
 DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
     ["Twitching Doll", "Oasis Gardener", "Moss Diamond",
