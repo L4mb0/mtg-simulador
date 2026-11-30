@@ -258,9 +258,14 @@ DECKS["Blor física 28/11b"] = swap_many(DECKS["Blor física 28/11"],
     ["Satyr Grovedancer", "Thrashing Brontodon", "Wild Onslaught"], ["Strong Back", "Fireshrieker", "Beast Within"])
 # 29/11 (Juan): Inspiring Statuary por Elvish Rejuvenator (no le gusta mandar 4 cartas al fondo); −0,3 en B2.
 DECKS["Blor física 29/11"] = swap_many(DECKS["Blor física 28/11b"], ["Elvish Rejuvenator"], ["Inspiring Statuary"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 29/11"],
-    ["Heroic Intervention", "Pollenbright Druid", "Conqueror's Flail",
-     "Traverse the Outlands", "Coalition Relic", "Mind Stone", "Study Hall"],
+# 29/11 noche (Juan): Super State por Toski, Hunter's Blowgun por Oasis Gardener, Reach for the Sky por Coalition Relic,
+# Primal Might por Pollenbright Druid y un Forest por Command Tower.
+DECKS["Blor física 29/11b"] = swap_many(DECKS["Blor física 29/11"],
+    ["Toski, Bearer of Secrets", "Oasis Gardener", "Coalition Relic", "Pollenbright Druid", "Command Tower"],
+    ["Super State", "Hunter's Blowgun", "Reach for the Sky", "Primal Might", "Forest"])
+DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 29/11b"],
+    ["Heroic Intervention", "Primal Might", "Conqueror's Flail",
+     "Traverse the Outlands", "Reach for the Sky", "Mind Stone", "Study Hall"],
     ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
      "Rishkar's Expertise", "Thickest in the Thicket", "Court of Garenbrig", "War Room"])
 DECKS["Blor física paso 2"] = swap_many(DECKS["Blor física paso 1"],
@@ -274,18 +279,18 @@ DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
     ["Bone Sabres", "Staff of Titania",
      "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
 DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
-    ["Twitching Doll", "Oasis Gardener", "Moss Diamond",
+    ["Twitching Doll", "Hunter's Blowgun", "Moss Diamond",
      "Fertilid", "Inspiring Statuary", "Prey Upon", "Rabid Bite"],
     ["Rampant Growth", "Nature's Lore", "Utopia Sprawl",
      "Fyndhorn Elves", "Primal Bellow", "Basilisk Collar", "Belt of Giant Strength"])
 DECKS["Blor física paso 5"] = swap_many(DECKS["Blor física paso 4"],
-    ["Toski, Bearer of Secrets", "Thought Vessel", "Skullclamp", "Path of Ancestry"],
-    ["Super State", "Obscuring Haze", "Skyshroud Claim", "Castle Garenbrig"])
+    ["Thought Vessel", "Skullclamp", "Path of Ancestry"],
+    ["Obscuring Haze", "Skyshroud Claim", "Castle Garenbrig"])
 DECKS["Blor física paso 6"] = swap_many(DECKS["Blor física paso 5"],
     ["Implement of Ferocity", "Long-Lost Lances", "The Earth Crystal", "Gaea's Embrace", "Shadowspear", "Gavel of the Righteous"],
     ["Power Fist", "Necklace of Girion", "Birds of Paradise", "Berserk", "Bear Umbra", "Fanatic of Rhonas"])
 DECKS["Blor física paso 7"] = swap_many(DECKS["Blor física paso 6"],
-    ["Zopandrel, Hunger Dominus", "Access Tunnel", "Command Tower", "Forest", "Roiling Canopy", "Forest"],
+    ["Zopandrel, Hunger Dominus", "Access Tunnel", "Forest", "Forest", "Roiling Canopy", "Forest"],
     ["Commander's Plate", "Talon Gates of Madara", "Dryad Arbor", "Reliquary Tower", "Witch's Clinic", "Rogue's Passage"])
 DECKS["Blor física paso 8"] = swap_many(DECKS["Blor física paso 7"],
     ["Forest", "Forest"],
