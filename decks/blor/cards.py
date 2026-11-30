@@ -337,6 +337,7 @@ card("Moss Diamond")               # entra girada (no modelado)
 card("Glittering Frost")
 card("Fertilid", "cre", 2, 1, p=2, x=2)                   # {1}{G}, quitar contador: Forest (modelado: 1 Forest al entrar)
 card("Elvish Rejuvenator")         # mira 5, tierra al campo girada (modelado: Forest girado)
+card("Reach for the Sky")                     # flash, +3/+2, alcance; roba al ir al cementerio (29/11; el robo no se modela)
 card("Silken Strength")                     # flash, +1/+2, alcance, endereza al entrar
 card("Cultist's Staff")
 card("Spider-Suit")

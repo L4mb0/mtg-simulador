@@ -1629,6 +1629,7 @@ Glittering Frost:
 Fertilid: {}
 Elvish Rejuvenator: {}
 Silken Strength: {power_bonus: 1}
+Reach for the Sky: {power_bonus: 3}
 Cultist's Staff: {equip: 3}
 Spider-Suit: {equip: 3}
 Neglected Heirloom: {equip: 1}
