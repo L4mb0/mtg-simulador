@@ -422,6 +422,9 @@ Cast Down:
   tags: [answer_cre_inst]
 Power Word Kill:
   tags: [answer_cre_inst]
+Manaweft Sliver:
+  tags: [dork, ramp]
+  blor: {mana: 1}
 Llanowar Elves:
   tags: [dork, elf, ramp]
   blor: {mana: 1}

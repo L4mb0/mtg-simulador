@@ -9757,6 +9757,28 @@
 "Instant"
 ]
 },
+"Manaweft Sliver": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Manaweft Sliver",
+"oracle": "Sliver creatures you control have \"{T}: Add one mana of any color.\"",
+"pips": {
+"G": 1
+},
+"power": "1",
+"subtypes": [
+"Sliver"
+],
+"supertypes": [],
+"toughness": "1",
+"types": [
+"Creature"
+]
+},
 "Marble Diamond": {
 "color_identity": "W",
 "generic": 2,
