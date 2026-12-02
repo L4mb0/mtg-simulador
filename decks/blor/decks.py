@@ -265,6 +265,10 @@ DECKS["Blor física 29/11b"] = swap_many(DECKS["Blor física 29/11"],
     ["Super State", "Hunter's Blowgun", "Reach for the Sky", "Primal Might", "Forest"])
 # 02/12 (Juan): The Black Arrow por Inspiring Statuary (alcance contra voladores; empate en el simulador).
 DECKS["Blor física 02/12"] = swap_many(DECKS["Blor física 29/11b"], ["Inspiring Statuary"], ["The Black Arrow"])
+# 02/12 tarde: candidata para Inti B2 (sin aprobar): 4 fogs (medida en la mesa Inti B2).
+DECKS["Blor Inti fogs"] = swap_many(DECKS["Blor física 02/12"],
+                                    ["Silken Strength", "Thought Vessel", "Primal Might", "Mammoth Growth"],
+                                    ["Root Snare", "Obscuring Haze", "Moment's Peace", "Constant Mists"])
 DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 02/12"],
     ["Heroic Intervention", "Primal Might", "Conqueror's Flail",
      "Traverse the Outlands", "Reach for the Sky", "Mind Stone", "Study Hall"],

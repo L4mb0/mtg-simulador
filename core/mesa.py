@@ -84,7 +84,8 @@ SIN_MAZMORRA = {"giada", "blight"}
 
 
 # ---------------------------------------------------------------- Inti B2 (torneo B2 de Inti Tech, Lima)
-# Reglas de la tienda en claude/reglas-intitech-b2.md. PROPUESTA (02/12, falta calibrar con Juan): parte de B2 y agrega
+# Reglas de la tienda en claude/reglas-intitech-b2.md. Valores aprobados por Juan el 02/12 (las partidas duraron de 7
+# a 10-12 turnos). Parte de B2 y agrega
 # lo que Juan vio el 01/12 (4 partidas con Blor): un rival rápido de combate (Ureni le pegó 22 por el aire en T5),
 # rivales voladores, un turno explosivo desde el cementerio (Living Death), edictos que vuelven del cementerio y
 # Silent Arbiter quitado apenas baja. Regla 11 de la tienda: antes del T7 solo se gana por combate.
