@@ -613,6 +613,7 @@ def court_duplica_si_eres_monarca():
 
 # ---- mesa Inti B2 (02/12) ----
 def gi(turn=8, **kw):
+    kw.setdefault("att_dmg", None)
     g = Game(["Forest"] * 99, random.Random(1), mode="table", cfg=cfg("Inti B2", **kw))
     g.hand = []; g.turn = turn; g.cres = []
     g.blor = Perm(name=B, p=3, x=3, sick=False); g.blor_zone = "bf"
@@ -674,6 +675,17 @@ def inti_antes_del_t7_solo_combate():
 @test
 def inti_arbiter_pesa_para_la_remocion():
     assert gi().w_perm("Silent Arbiter") == 0.8 and g0().w_perm("Silent Arbiter") == 0.4
+
+@test
+def inti_con_mucha_vida_sobrevives_al_ataque_letal():
+    g = gi(att_dmg=(0.75, 1.5)); g.life = 61; assert not intento(g) and g.life < 31
+    g = gi(att_dmg=(0.75, 1.5)); g.life = 30; assert intento(g)
+
+@test
+def inti_library_paga_hasta_ocho():
+    g = gi(); g.enchs.append("Sylvan Library"); g.life = 30; g.library = ["Forest"] * 20
+    g.cfg.lib_min, g.cfg.lib_max = 21, 2
+    n = len(g.hand); g.our_turn(); assert g.life == 22 and len(g.hand) >= n + 2, (g.life, len(g.hand) - n)
 
 if __name__ == "__main__":
     ok = 0

@@ -113,6 +113,10 @@ class TableCfg:
     noncombat_from: int = 0        # regla 11 de Inti: antes de este turno solo se gana por combate
     w_arbiter: float = 0.4         # peso de Silent Arbiter para la remocion rival (Inti: se lo quitan apenas lo ven)
     fog_any: bool = False          # un fog frena cualquier intento de combate (no solo los que tus respuestas alcanzan)
+    att_dmg: tuple = None          # Inti (02/12, vinculo vital): un ataque letal trae 40 x uniforme(lo, hi) de dano; con mas
+                                   # vida que eso, sobrevives. None = todo intento no frenado te mata (las otras mesas)
+    lib_min: int = 25              # Sylvan Library: pagas 4 por carta extra si tienes al menos esta vida
+    lib_max: int = 1               # cuantas cartas extra pagas por turno (Juan paga 4 a 8)
 
 
 @dataclass
@@ -2390,8 +2394,12 @@ class Game:
             elif self.hulk_lore >= 3:
                 self._hulk_double = bool(self.blor)
                 self.enchs.remove("World War Hulk"); self.gy.append("World War Hulk")
-        if self.ench_on("Sylvan Library") and self.life > 24:
-            self.draw(1); self.life -= 4
+        if self.ench_on("Sylvan Library"):
+            for _ in range(self.cfg.lib_max):
+                if self.life < self.cfg.lib_min:
+                    break
+                self.draw(1); self.life -= 4
+                self._st("lib_paid")
         self._pool_open = False
         for rec in self.lands:
             rec["tapped_entry"] = False
@@ -3313,6 +3321,13 @@ class Game:
                     self.rival_next[i] = -1
                     return
                 self._st("mz_partial_us")
+            if cfg.att_dmg and th["combat"]:
+                dmg = 40 * self.rng.uniform(*cfg.att_dmg)
+                if self.life > dmg:                            # Inti: no alcanzaba para matarte; te deja herido
+                    self.life -= dmg
+                    self._st("att_survived")
+                    self.rival_next[i] = self.turn + self.dly(i)
+                    return
             self.lost = True
             self.loss = "rival"
             self.log("LOSS: rival", i, "wins")
