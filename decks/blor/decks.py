@@ -274,35 +274,43 @@ DECKS["Blor física 02/12b"] = swap_many(DECKS["Blor física 02/12"], ["Silken S
                                         ["Root Snare", "Loxodon Warhammer"])
 DECKS["Blor Inti"] = swap_many(DECKS["Blor física 02/12b"], ["Thought Vessel", "Primal Might", "Mammoth Growth"],
                                ["Obscuring Haze", "Moment's Peace", "Constant Mists"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 02/12"],
-    ["Heroic Intervention", "Primal Might", "Conqueror's Flail",
-     "Traverse the Outlands", "Reach for the Sky", "Mind Stone", "Study Hall"],
-    ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
-     "Rishkar's Expertise", "Thickest in the Thicket", "Court of Garenbrig", "War Room"])
-DECKS["Blor física paso 2"] = swap_many(DECKS["Blor física paso 1"],
-    ["Mammoth Growth", "Bestow Greatness", "Flourishing Strike", "Drover of the Mighty",
-     "Adventurous Impulse", "World War Hulk"],
-    ["Level Up", "Lion Umbra", "Forgotten Ancient", "Short Bow",
-     "Bugenhagen, Wise Elder", "Nature's Claim"])
-DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
-    ["Selvala, Heart of the Wilds", "Colossus Hammer",
-     "Silken Strength", "Stony Strength", "Hexhaven Invigorator"],
-    ["Bone Sabres", "Staff of Titania",
-     "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
-DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
-    ["Twitching Doll", "Hunter's Blowgun", "Moss Diamond",
-     "Fertilid", "The Black Arrow", "Prey Upon", "Rabid Bite"],
-    ["Rampant Growth", "Nature's Lore", "Utopia Sprawl",
-     "Fyndhorn Elves", "Primal Bellow", "Basilisk Collar", "Belt of Giant Strength"])
-DECKS["Blor física paso 5"] = swap_many(DECKS["Blor física paso 4"],
-    ["Thought Vessel", "Skullclamp", "Path of Ancestry"],
-    ["Obscuring Haze", "Skyshroud Claim", "Castle Garenbrig"])
-DECKS["Blor física paso 6"] = swap_many(DECKS["Blor física paso 5"],
-    ["Implement of Ferocity", "Long-Lost Lances", "The Earth Crystal", "Gaea's Embrace", "Shadowspear", "Gavel of the Righteous"],
-    ["Power Fist", "Necklace of Girion", "Birds of Paradise", "Berserk", "Bear Umbra", "Fanatic of Rhonas"])
-DECKS["Blor física paso 7"] = swap_many(DECKS["Blor física paso 6"],
-    ["Zopandrel, Hunger Dominus", "Access Tunnel", "Forest", "Forest", "Roiling Canopy", "Forest"],
-    ["Commander's Plate", "Talon Gates of Madara", "Dryad Arbor", "Reliquary Tower", "Witch's Clinic", "Rogue's Passage"])
-DECKS["Blor física paso 8"] = swap_many(DECKS["Blor física paso 7"],
-    ["Forest", "Forest"],
-    ["Nykthos, Shrine to Nyx", "Boseiju, Who Endures"])
+# Plan v3 (02/12 tarde, Juan: "reordena los pasos y cartas que entren según creas conveniente").
+# Parte de la física 02/12b. Paso 1 = los fogs de Inti (Fog en vez de Constant Mists: mide igual y cuesta USD 0,39
+# contra 22,99). Fuera de la 1.9: Forgotten Ancient, Primal Bellow, Hunter's Insight, Rishkar's Expertise (sus cupos
+# los toman Root Snare, Moment's Peace, Fog y Loxodon Warhammer), Nature's Claim (se queda Conqueror's Flail, Juan)
+# y Commander's Plate (se queda Zopandrel: +0,2 y USD 45 menos). El paso 9 = Blor 1.10.
+PLAN = [
+    ("1", [("Obscuring Haze", "Thought Vessel"), ("Moment's Peace", "Primal Might"), ("Fog", "Mammoth Growth")]),
+    ("2", [("Keen Sense", "Heroic Intervention"), ("Avarice Amulet", "Traverse the Outlands"),
+           ("Thickest in the Thicket", "Reach for the Sky"), ("Court of Garenbrig", "Mind Stone"), ("War Room", "Study Hall")]),
+    ("3", [("Level Up", "World War Hulk"), ("Lion Umbra", "Bestow Greatness"), ("Short Bow", "Drover of the Mighty"),
+           ("Bugenhagen, Wise Elder", "Adventurous Impulse")]),
+    ("4", [("Bone Sabres", "Selvala, Heart of the Wilds"), ("Staff of Titania", "Colossus Hammer"),
+           ("Crystalline Armor", "Flourishing Strike"), ("Indomitable Might", "The Black Arrow"),
+           ("Ancestral Mask", "Hexhaven Invigorator")]),
+    ("5", [("Rampant Growth", "Twitching Doll"), ("Nature's Lore", "Hunter's Blowgun"), ("Utopia Sprawl", "Moss Diamond"),
+           ("Fyndhorn Elves", "Fertilid"), ("Basilisk Collar", "Prey Upon"), ("Belt of Giant Strength", "Rabid Bite")]),
+    ("6", [("Skyshroud Claim", "Skullclamp"), ("Castle Garenbrig", "Path of Ancestry")]),
+    ("7", [("Power Fist", "Implement of Ferocity"), ("Necklace of Girion", "Long-Lost Lances"),
+           ("Birds of Paradise", "The Earth Crystal"), ("Berserk", "Gaea's Embrace"), ("Bear Umbra", "Shadowspear"),
+           ("Fanatic of Rhonas", "Gavel of the Righteous")]),
+    ("8", [("Talon Gates of Madara", "Access Tunnel"), ("Dryad Arbor", "Forest"), ("Reliquary Tower", "Forest"),
+           ("Witch's Clinic", "Roiling Canopy"), ("Rogue's Passage", "Forest")]),
+    ("9", [("Nykthos, Shrine to Nyx", "Forest"), ("Boseiju, Who Endures", "Forest")]),
+]
+_prev = "Blor física 02/12b"
+for _k, _sw in PLAN:
+    DECKS[f"Blor física paso {_k}"] = swap_many(DECKS[_prev], [o for _, o in _sw], [i for i, _ in _sw])
+    _prev = f"Blor física paso {_k}"
+
+# 02/12 tarde: base para la lista objetivo nueva (1.9 + los 4 cupos fijos de Inti; Haze ya estaba).
+DECKS["Blor 1.10 base"] = swap_many(DECKS["Blor 1.9"],
+                                    ["Forgotten Ancient", "Primal Bellow", "Hunter's Insight", "Rishkar's Expertise"],
+                                    ["Root Snare", "Moment's Peace", "Constant Mists", "Loxodon Warhammer"])
+# Lista objetivo nueva (02/12 tarde): 1.10 base con Fog por Constant Mists, Conqueror's Flail por Nature's Claim y
+# Zopandrel por Commander's Plate. = paso 9.
+DECKS["Blor 1.10"] = swap_many(DECKS["Blor 1.10 base"],
+                               ["Constant Mists", "Nature's Claim", "Commander's Plate"],
+                               ["Fog", "Conqueror's Flail", "Zopandrel, Hunger Dominus"])
+from collections import Counter as _C
+assert _C(DECKS["Blor física paso 9"]) == _C(DECKS["Blor 1.10"]), (_C(DECKS["Blor física paso 9"]) - _C(DECKS["Blor 1.10"]), _C(DECKS["Blor 1.10"]) - _C(DECKS["Blor física paso 9"]))
