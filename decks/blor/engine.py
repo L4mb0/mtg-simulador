@@ -101,6 +101,18 @@ class TableCfg:
     mz_strip_rival: float = 3 / 11 # regla 7: Tifa con Strip Mine en bucle (es el turbo)
     mz_strip_p: float = 0.5
     p_big: float = 0.0             # SENSIBILIDAD (Juan 15/11): bloqueador enorme desde el T6 (Darksteel Colossus 11/11 indestructible)
+    # ---- mesa "Inti B2" (torneo B2 de Inti Tech, 01/12; core/mesa.py INTI). Todo apagado por defecto: las demas mesas
+    # no consumen azar extra ni cambian.
+    air: float = 0.0               # rival de combate que ataca por el aire: Blor y los dorks solo bloquean con alcance
+    air_dragon: float = 0.0        # de los voladores, los que tienen un comandante dragon (The Black Arrow lo destruye)
+    burst: float = 0.0             # intento de combate que sale de golpe (Living Death, cementerio): no se ve venir
+    burst_gyh: float = 0.6         # odio a cementerio en mesa (Scavenging Ooze...) lo frena
+    edict_rival: float = 0.0       # rival de edictos repetibles desde el cementerio
+    edict_p: float = 0.0           # por vuelta, desde edict_from
+    edict_from: int = 3
+    noncombat_from: int = 0        # regla 11 de Inti: antes de este turno solo se gana por combate
+    w_arbiter: float = 0.4         # peso de Silent Arbiter para la remocion rival (Inti: se lo quitan apenas lo ven)
+    fog_any: bool = False          # un fog frena cualquier intento de combate (no solo los que tus respuestas alcanzan)
 
 
 @dataclass
@@ -214,6 +226,9 @@ class Game:
         self.hunters = False
         self._untap_after = self._bear = self._ff = False
         self._buster = 0
+        self.air = [False, False, False]     # Inti: el rival i ataca por el aire
+        self.dragon = [False, False, False]
+        self.edictor = None
         if self.cfg.bracket:          # solo consume azar con la mesa v2 (las mesas viejas siguen comparables)
             c = self.cfg
             self.rem = [[self.rem_type() for _ in range(7) if rng.random() < c.rem / 99] for _ in range(3)]
@@ -236,6 +251,12 @@ class Game:
                 self.mz_strip = self.turbo if rng.random() < c.mz_strip_rival else None
                 self.stats["mz_edict_table"] = self.mz_edictor is not None
                 self.stats["mz_strip_table"] = self.mz_strip is not None
+            if c.air > 0:                # Inti: rivales voladores y comandantes dragon
+                self.air = [rng.random() < c.air for _ in range(3)]
+                self.dragon = [a and rng.random() < c.air_dragon for a in self.air]
+            if c.edict_rival > 0:        # Inti: rival de edictos repetibles
+                self.edictor = rng.randrange(3) if rng.random() < c.edict_rival else None
+                self.stats["edict_table"] = self.edictor is not None
         self.mulligan(mull_policy)
 
     # ------------------------------------------------------------ utils
@@ -493,6 +514,8 @@ class Game:
         """peso de un permanente que no esta en Blor (artefactos, encantamientos globales, criaturas)"""
         if name in self.W_FLOOR:
             return self.W_FLOOR[name]
+        if name == "Silent Arbiter":
+            return self.cfg.w_arbiter
         if name in self.W_CRE:
             return self.W_CRE[name]
         if name == "Forgotten Ancient":
@@ -500,6 +523,21 @@ class Game:
         if name in DORK_NAMES or name.endswith("token"):
             return self.W_DORK
         return 0.2
+
+    REACH_ATT = {"Lion Umbra", "Reach for the Sky", "Silken Strength", "Spider Umbra", "Short Bow", "The Black Arrow",
+                 "Hunter's Blowgun"}         # dan alcance a Blor (Blowgun: solo en el turno rival, que es cuando bloquea)
+    REACH_CRE = {"Zopandrel, Hunger Dominus", "Bugenhagen, Wise Elder", "Obelisk Spider", "Poison-Tip Archer",
+                 "Poison Dart Frog", "Clifftop Lookout", "Vinelasher Adept", "Kodama of the West Tree"}
+    GY_HATE = {"Scavenging Ooze", "Keen-Eyed Curator", "Tormod's Crypt", "Relic of Progenitus", "Soul-Guide Lantern"}
+
+    def blor_reach(self):
+        return any(a in self.REACH_ATT for a in self.attached())
+
+    def can_block(self, i, q=None):
+        """Inti: contra un rival volador solo bloquea lo que tiene alcance"""
+        if not self.air[i]:
+            return True
+        return self.blor_reach() if q is None else q.name in self.REACH_CRE
 
     def threatening(self):
         if not self.blor:
@@ -2499,7 +2537,7 @@ class Game:
             return
         b0 = self.blor
         if cfg.deterrence > 0 and b0 and (not b0.tapped or self.cre_on("Seedborn Muse")) and self.power(False) >= 8 \
-                and self.rng.random() < cfg.deterrence:
+                and self.can_block(i) and self.rng.random() < cfg.deterrence:
             return
         dmg = self.rival_dmg(i, self.turn)
         if dmg <= 0:
@@ -2514,12 +2552,12 @@ class Game:
         a = dmg / n_att
         left = dmg
         b = self.blor
-        if b and (not b.tapped or self.cre_on("Seedborn Muse")):
+        if b and (not b.tapped or self.cre_on("Seedborn Muse")) and self.can_block(i):
             left -= a                       # Blor eats the biggest attacker (indestructible)
         for q in self.cres:
             if left <= 0:
                 break
-            if not q.tapped and (q.x > a or q.name == "Toski, Bearer of Secrets"):
+            if not q.tapped and (q.x > a or q.name == "Toski, Bearer of Secrets") and self.can_block(i, q):
                 left -= a
         if b and self.equip_on_blor("Pariah's Shield"):
             left = 0
@@ -2532,7 +2570,7 @@ class Game:
             for q in sorted(self.cres, key=lambda q: q.p):
                 if left < self.life:
                     break
-                if not q.tapped:
+                if not q.tapped and self.can_block(i, q):
                     left -= a
                     self.cres.remove(q); self.gy.append(q.name)
         left = max(0, int(round(left)))
@@ -3116,6 +3154,9 @@ class Game:
         for i in range(3):
             if self.opp[i] <= 0:
                 continue
+            if self.cfg.noncombat_from and self.wtype[i] != "combat" and self.turn + 1 < self.cfg.noncombat_from:
+                self.rival_next[i] = -1                    # Inti regla 11: antes del T7 solo se gana por combate
+                continue
             if self.ready_t[i] is None:
                 p = self.attempt_p(self.turn, self.mu[i] - helm)
             elif self.turn >= self.ready_t[i]:
@@ -3131,6 +3172,8 @@ class Game:
         self.threat[i] = dict(kind=kind, stoppable=self.rng.random() < self.cfg.p_stoppable,
                               visible=self.rng.random() < self.cfg.p_visible, stopped=False, t=self.turn,
                               combat=wt == "combat", wtype=wt)
+        if self.cfg.burst > 0 and wt == "combat" and self.rng.random() < self.cfg.burst:
+            self.threat[i].update(burst=True, visible=False)    # Inti: sale de golpe, no hay nada que quitar antes
 
     def burgeoning(self):
         if self.ench_on("Burgeoning") and self.turn <= 10:
@@ -3188,6 +3231,11 @@ class Game:
                 self._st("pariah_saves")                         # todo el dano va a Blor (indestructible)
                 self.rival_next[i] = self.turn + self.dly(i)
                 return
+            if th.get("burst") and any(self.cre_on(n) or self.art_on(n) for n in self.GY_HATE) \
+                    and self.rng.random() < cfg.burst_gyh:
+                self._st("burst_gyh")                         # Inti: el odio a cementerio desarma el turno explosivo
+                self.rival_next[i] = self.turn + self.dly(i)
+                return
             if th["combat"]:
                 if self.cre_on("Silent Arbiter") and self.rng.random() < 0.6:
                     self.rival_next[i] = self.turn + self.dly(i)
@@ -3203,12 +3251,21 @@ class Game:
                 self._st("combat_elsewhere")                    # SENSIBILIDAD: el ataque letal fue a otro jugador
                 self.rival_next[i] = self.turn + self.dly(i)
                 return
-            if th["stoppable"]:
+            fog_only = not th["stoppable"] and cfg.fog_any and th["combat"]
+            if th["stoppable"] or fog_only:
                 for c in sorted(self.hand, key=lambda c: sum(self.cost_of(c)) if c in C else 99):
                     d = C.get(c, {})
                     ok = th["kind"] in (d.get("ans") or "").split()
+                    if th.get("burst"):
+                        ok = False                            # Inti: no hay criatura que quitar antes del golpe
+                    elif c == "Plummet" and not self.air[i]:
+                        ok = False                            # solo voladores
+                    elif c == "The Black Arrow" and self.dragon[i]:
+                        ok = True                             # flash: 1 de dano a un dragon lo destruye
                     if d.get("fog") and th["combat"]:
                         ok = True
+                    elif fog_only:
+                        ok = False
                     if c in FIGHT and not self.blor:
                         ok = False
                     if not ok:
@@ -3224,7 +3281,7 @@ class Game:
                         self.log("answered rival", i, "with", c)
                         self._st("we_stop")
                         return
-                if th["kind"] == "ae":
+                if th["kind"] == "ae" and not fog_only:
                     for rec in self.lands:
                         if rec["name"] == "Boseiju, Who Endures" and self.reserve >= 1:
                             self.lands.remove(rec); self.gy.append(rec["name"]); self.reserve -= 1
@@ -3470,6 +3527,32 @@ class Game:
             self.lands.remove(l); self.gy.append(l["name"])
             self._st("mz_strip")
 
+    def edict_events(self, i):
+        """Inti: rival de edictos que se repiten desde el cementerio; Return to Nature exilia la carta y lo apaga"""
+        c = self.cfg
+        if i != self.edictor or self.turn < c.edict_from or self.rng.random() >= c.edict_p:
+            return
+        self._st("edict_rep")
+        b0 = self.blor is not None
+        self.removal_on_us("edict")
+        if b0 and not self.blor:
+            self._st("edict_rep_blor")
+        if any(self.cre_on(n) or self.art_on(n) for n in self.GY_HATE):
+            self.edictor = None                           # el odio a cementerio en mesa se lo come
+            self._st("edict_exiled")
+            return
+        for x in self.hand:
+            if x in self.GY_EXILE:
+                g, w = self.cost_of(x)
+                if self.reserve >= g + w:
+                    self.reserve -= g + w
+                    self.hand.remove(x); self.gy.append(x); self.cast_stat(x + " (exilia el edicto)")
+                    self.edictor = None
+                    self._st("edict_exiled")
+                    return
+
+    GY_EXILE = {"Return to Nature"}               # instantaneas que exilian una carta del cementerio
+
     def opp_turns(self):
         self._our = False
         for i in range(3):
@@ -3485,6 +3568,8 @@ class Game:
                     self.mz_events(i)
                     if self.lost:
                         return
+                if self.edictor is not None:
+                    self.edict_events(i)
                 self.table_events(i)
 
     def run(self, max_turns=20):

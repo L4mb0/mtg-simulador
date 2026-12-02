@@ -611,6 +611,70 @@ def court_duplica_si_eres_monarca():
     g = g0(mode="goldfish"); g.enchs.append("Court of Garenbrig"); g.monarch = True; g.blor.counters = 1
     g.upkeep(); assert g.blor.counters == 6
 
+# ---- mesa Inti B2 (02/12) ----
+def gi(turn=8, **kw):
+    g = Game(["Forest"] * 99, random.Random(1), mode="table", cfg=cfg("Inti B2", **kw))
+    g.hand = []; g.turn = turn; g.cres = []
+    g.blor = Perm(name=B, p=3, x=3, sick=False); g.blor_zone = "bf"
+    for _ in range(8):
+        g.lands.append(dict(name="Forest", aura=0, dep=0, tapped_entry=False))
+    g.rem = [[], [], []]; g.wipe_stock = [[], [], []]; g.aem_stock = [[], [], []]; g.cnt_stock = [0, 0, 0]
+    g.wtype = ["combat"] * 3; g.air = [False] * 3; g.dragon = [False] * 3; g.edictor = None
+    return g
+
+def intento(g, i=0, **th):
+    """un intento de victoria de combate del rival i, sin el combate de desgaste ni la remocion"""
+    g.cfg.combat = False
+    g.rival_next[i] = g.turn
+    g.threat[i] = dict(dict(kind="cre", stoppable=True, visible=False, stopped=False, t=g.turn, combat=True,
+                            wtype="combat"), **th)
+    g.reserve = 10
+    g.table_events(i)
+    return g.lost
+
+@test
+def inti_voladores_pasan_sin_alcance():
+    """contra un rival volador, Blor sin alcance no se come a ningun atacante"""
+    vida = []
+    for reach in (False, True):
+        g = gi(target="always", deterrence=0.0); g.air[0] = True; g.life = 40
+        if reach: g.auras.append("Reach for the Sky")
+        g.rival_combat(0); vida.append(40 - g.life)
+    assert vida[0] == 8 and vida[1] == 4, vida
+
+@test
+def inti_turno_explosivo_solo_lo_para_un_fog():
+    g = gi(); g.hand = ["Clear Shot"]; assert intento(g, burst=True)
+    g = gi(); g.hand = ["Root Snare"]; assert not intento(g, burst=True)
+
+@test
+def inti_fog_frena_aunque_no_alcance_la_respuesta():
+    g = gi(); g.hand = ["Clear Shot"]; assert intento(g, stoppable=False)
+    g = gi(); g.hand = ["Root Snare"]; assert not intento(g, stoppable=False)
+
+@test
+def inti_plummet_solo_voladores_y_flecha_contra_dragones():
+    g = gi(); g.hand = ["Plummet"]; assert intento(g)
+    g = gi(); g.air[0] = True; g.hand = ["Plummet"]; assert not intento(g)
+    g = gi(); g.air[0] = True; g.hand = ["The Black Arrow"]; assert intento(g)
+    g = gi(); g.air[0] = g.dragon[0] = True; g.hand = ["The Black Arrow"]; assert not intento(g)
+
+@test
+def inti_return_to_nature_apaga_los_edictos():
+    g = gi(edict_p=1.0); g.edictor = 0; g.hand = ["Return to Nature"]; g.reserve = 5
+    g.cres = [Perm(name="Llanowar Elves", p=1, x=1, sick=False)]
+    g.edict_events(0)
+    assert g.edictor is None and not g.cres and g.blor is not None
+
+@test
+def inti_antes_del_t7_solo_combate():
+    g = gi(turn=4); g.wtype = ["combo"] * 3; g.ready_t = [None] * 3
+    g.roll_attempts(); assert g.rival_next == [-1, -1, -1]
+
+@test
+def inti_arbiter_pesa_para_la_remocion():
+    assert gi().w_perm("Silent Arbiter") == 0.8 and g0().w_perm("Silent Arbiter") == 0.4
+
 if __name__ == "__main__":
     ok = 0
     for f in T:

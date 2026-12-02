@@ -72,6 +72,20 @@ MZ = dict(BASE, **M.cfg_v2("Mazmorra"), mz=True, spread=_Z["spread"])
 BRACKETS["Mazmorra"] = MZ
 for _n, _v in M.MAZMORRA_VARIANTES.items():
     BRACKETS[_n] = dict(MZ, **_v)
+# ---- mesa "Inti B2" (torneo B2 de Inti Tech; 02/12, propuesta) ----
+INTI_KEYS = ("air", "air_dragon", "burst", "edict_rival", "edict_p", "edict_from", "noncombat_from", "w_arbiter", "fog_any")
+
+
+def _inti(name):
+    v = M.bracket(name)
+    e = v["edict_share"]
+    rem_types = (("cre", 0.55 - (e - 0.05) / 2), ("any", 0.20), ("ae", 0.20 - (e - 0.05) / 2), ("edict", e))
+    return dict(BASE, **M.cfg_v2(name), combat_start=v["combat_start"], rem_types=rem_types,
+                **{k: v[k] for k in INTI_KEYS})
+
+
+for _n in ["Inti B2"] + list(M.INTI_VARIANTES):
+    BRACKETS[_n] = _inti(_n)
 SCEN.update(BRACKETS)
 
 

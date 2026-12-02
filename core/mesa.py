@@ -83,6 +83,26 @@ MAZMORRA_VARIANTES = {"Mazmorra optimista": dict(mus=(4, 5, 7)), "Mazmorra pesim
 SIN_MAZMORRA = {"giada", "blight"}
 
 
+# ---------------------------------------------------------------- Inti B2 (torneo B2 de Inti Tech, Lima)
+# Reglas de la tienda en claude/reglas-intitech-b2.md. PROPUESTA (02/12, falta calibrar con Juan): parte de B2 y agrega
+# lo que Juan vio el 01/12 (4 partidas con Blor): un rival rápido de combate (Ureni le pegó 22 por el aire en T5),
+# rivales voladores, un turno explosivo desde el cementerio (Living Death), edictos que vuelven del cementerio y
+# Silent Arbiter quitado apenas baja. Regla 11 de la tienda: antes del T7 solo se gana por combate.
+WT_INTI = (("combat", 0.85), ("dmg", 0.05), ("loss", 0.05), ("combo", 0.05))   # Juan: casi todo es combate en B2
+INTI = dict(BRACKETS["B2"], mus=(7, 9, 10), combat_start=5, wt=WT_INTI, wb=WT_INTI,
+            air=0.35,            # rival de combate volador (dragones, ángeles, espíritus)
+            air_dragon=0.5,      # de esos, comandante dragón (Ureni)
+            burst=0.25,          # intentos de combate que salen de golpe del cementerio o la mano
+            edict_rival=0.25,    # 1 de las 4 mesas tuvo un rival de edictos repetibles
+            edict_p=0.35, edict_from=3,
+            edict_share=0.15,    # edictos entre la remoción puntual (B2: 0,05)
+            noncombat_from=7,    # regla 11
+            w_arbiter=0.8,       # Silent Arbiter se lo quitan apenas lo ven
+            fog_any=True)        # un fog frena cualquier ataque letal
+INTI_VARIANTES = {"Inti B2 lenta": dict(mus=(9, 10, 11)),        # relojes de B2: sensibilidad
+                  "Inti B2 sin aire": dict(air=0.0)}
+
+
 def bracket(name):
     """Parámetros de una mesa (bracket o Mazmorra y sus variantes)."""
     if name in BRACKETS:
@@ -91,6 +111,10 @@ def bracket(name):
         return MAZMORRA
     if name in MAZMORRA_VARIANTES:
         return dict(MAZMORRA, **MAZMORRA_VARIANTES[name])
+    if name == "Inti B2":
+        return INTI
+    if name in INTI_VARIANTES:
+        return dict(INTI, **INTI_VARIANTES[name])
     raise KeyError(name)
 
 
