@@ -1607,6 +1607,7 @@ Nightshade Peddler: {}
 Quietus Spike: {equip: 3}
 Gorgon's Head: {equip: 2}
 Hunter's Blowgun: {equip: 2, power_bonus: 1}
+The Black Arrow: {equip: 1, power_bonus: 1}
 Lure: {}
 Gaea's Embrace: {power_bonus: 3}
 Tower Above:

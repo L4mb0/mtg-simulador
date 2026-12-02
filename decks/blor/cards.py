@@ -315,6 +315,7 @@ card("Tanuki Transplanter")    # al atacar, {G} igual a su poder (dura el turno)
 card("Nightshade Peddler")   # soulbond con Blor: ambos con toque mortal
 card("Quietus Spike")          # toque mortal; al golpear, el rival pierde la mitad de su vida
 card("Gorgon's Head")          # toque mortal
+card("The Black Arrow")       # destello, +1/+1, alcance, 1 de daño al entrar; equipar 1 (01/12; el alcance no se modela)
 card("Hunter's Blowgun")      # +1/+1; toque mortal en tu turno, alcance en el resto
 card("Lure")                          # todas las criaturas que pueden bloquear al encantado lo hacen
 

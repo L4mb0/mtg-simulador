@@ -16007,6 +16007,29 @@
 "Planeswalker"
 ]
 },
+"The Black Arrow": {
+"color_identity": "",
+"generic": 3,
+"keywords": [
+"Equip",
+"Flash"
+],
+"layout": "normal",
+"mana_cost": "{3}",
+"mv": 3,
+"name": "The Black Arrow",
+"oracle": "Flash\nWhen The Black Arrow enters, it deals 1 damage to any target. If a Dragon is dealt damage this way, destroy it.\nEquipped creature gets +1/+1 and has reach.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+"pips": {},
+"subtypes": [
+"Equipment"
+],
+"supertypes": [
+"Legendary"
+],
+"types": [
+"Artifact"
+]
+},
 "The Earth Crystal": {
 "color_identity": "G",
 "generic": 2,
