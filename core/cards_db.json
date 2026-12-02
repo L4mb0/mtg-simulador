@@ -2826,6 +2826,24 @@
 "Sorcery"
 ]
 },
+"Clear Shot": {
+"color_identity": "G",
+"generic": 2,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{2}{G}",
+"mv": 3,
+"name": "Clear Shot",
+"oracle": "Target creature you control gets +1/+1 until end of turn. It deals damage equal to its power to target creature you don't control.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
 "Clifftop Lookout": {
 "color_identity": "G",
 "generic": 2,
@@ -11855,6 +11873,24 @@
 "oracle": "Play with Fire deals 2 damage to any target. If a player is dealt damage this way, scry 1.",
 "pips": {
 "R": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
+"Plummet": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Plummet",
+"oracle": "Destroy target creature with flying.",
+"pips": {
+"G": 1
 },
 "subtypes": [],
 "supertypes": [],

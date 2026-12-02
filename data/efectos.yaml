@@ -1493,6 +1493,11 @@ Return to Nature:
   answer: [ae]
 Ram Through:
   answer: [cre]
+Plummet:
+  answer: [cre]
+  propio: "solo voladores; el motor no distingue voladores"
+Clear Shot:
+  answer: [cre]
 Khalni Ambush:
   answer: [cre]
 Inscription of Abundance:
