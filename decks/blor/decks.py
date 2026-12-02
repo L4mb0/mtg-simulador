@@ -269,6 +269,11 @@ DECKS["Blor física 02/12"] = swap_many(DECKS["Blor física 29/11b"], ["Inspirin
 DECKS["Blor Inti fogs"] = swap_many(DECKS["Blor física 02/12"],
                                     ["Silken Strength", "Thought Vessel", "Primal Might", "Mammoth Growth"],
                                     ["Root Snare", "Obscuring Haze", "Moment's Peace", "Constant Mists"])
+# 02/12 tarde (Juan aprobó los 5): lo que se puede hacer ya y la lista completa para Inti.
+DECKS["Blor física 02/12b"] = swap_many(DECKS["Blor física 02/12"], ["Silken Strength", "Stony Strength"],
+                                        ["Root Snare", "Loxodon Warhammer"])
+DECKS["Blor Inti"] = swap_many(DECKS["Blor física 02/12b"], ["Thought Vessel", "Primal Might", "Mammoth Growth"],
+                               ["Obscuring Haze", "Moment's Peace", "Constant Mists"])
 DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 02/12"],
     ["Heroic Intervention", "Primal Might", "Conqueror's Flail",
      "Traverse the Outlands", "Reach for the Sky", "Mind Stone", "Study Hall"],
