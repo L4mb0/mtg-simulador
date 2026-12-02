@@ -263,7 +263,9 @@ DECKS["Blor física 29/11"] = swap_many(DECKS["Blor física 28/11b"], ["Elvish R
 DECKS["Blor física 29/11b"] = swap_many(DECKS["Blor física 29/11"],
     ["Toski, Bearer of Secrets", "Oasis Gardener", "Coalition Relic", "Pollenbright Druid", "Command Tower"],
     ["Super State", "Hunter's Blowgun", "Reach for the Sky", "Primal Might", "Forest"])
-DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 29/11b"],
+# 02/12 (Juan): The Black Arrow por Inspiring Statuary (alcance contra voladores; empate en el simulador).
+DECKS["Blor física 02/12"] = swap_many(DECKS["Blor física 29/11b"], ["Inspiring Statuary"], ["The Black Arrow"])
+DECKS["Blor física paso 1"] = swap_many(DECKS["Blor física 02/12"],
     ["Heroic Intervention", "Primal Might", "Conqueror's Flail",
      "Traverse the Outlands", "Reach for the Sky", "Mind Stone", "Study Hall"],
     ["Keen Sense", "Avarice Amulet", "Hunter's Insight",
@@ -280,7 +282,7 @@ DECKS["Blor física paso 3"] = swap_many(DECKS["Blor física paso 2"],
      "Crystalline Armor", "Indomitable Might", "Ancestral Mask"])
 DECKS["Blor física paso 4"] = swap_many(DECKS["Blor física paso 3"],
     ["Twitching Doll", "Hunter's Blowgun", "Moss Diamond",
-     "Fertilid", "Inspiring Statuary", "Prey Upon", "Rabid Bite"],
+     "Fertilid", "The Black Arrow", "Prey Upon", "Rabid Bite"],
     ["Rampant Growth", "Nature's Lore", "Utopia Sprawl",
      "Fyndhorn Elves", "Primal Bellow", "Basilisk Collar", "Belt of Giant Strength"])
 DECKS["Blor física paso 5"] = swap_many(DECKS["Blor física paso 4"],
