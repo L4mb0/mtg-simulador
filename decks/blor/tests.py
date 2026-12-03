@@ -678,8 +678,14 @@ def inti_arbiter_pesa_para_la_remocion():
 
 @test
 def inti_con_mucha_vida_sobrevives_al_ataque_letal():
-    g = gi(att_dmg=(0.75, 1.5)); g.life = 61; assert not intento(g) and g.life < 31
-    g = gi(att_dmg=(0.75, 1.5)); g.life = 30; assert intento(g)
+    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 61; assert not intento(g) and g.life < 31
+    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 30; assert intento(g)
+
+@test
+def inti_blor_enderezado_bloquea_parte_del_ataque_letal():
+    g = gi(att_dmg=(1.0, 1.0), att_block=True); g.life = 30; g.blor.tapped = False
+    lost = intento(g); assert g.stats.get("att_blocked") and (not lost), (lost, g.life)
+    g = gi(att_dmg=(1.0, 1.0), att_block=True); g.life = 30; g.blor.tapped = True; assert intento(g)
 
 @test
 def inti_library_paga_hasta_ocho():
@@ -714,6 +720,11 @@ def taunting_elf_se_lleva_los_bloqueos():
 def mesa_se_vuelve_contra_ti_tras_tu_primera_muerte():
     g = gi(react=1.0, target="open"); p0 = g.p_us()
     g.stats["kills"].append(1); assert g.p_us() == 1.0 and p0 < 1.0
+
+@test
+def inti_b2_blor_bloquea_el_ataque_letal():
+    import scen
+    assert scen.cfg("Inti B2").att_block and not scen.cfg("Inti B2 sin bloqueo").att_block and not scen.cfg("B2").att_block
 
 if __name__ == "__main__":
     ok = 0

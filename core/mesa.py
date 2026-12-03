@@ -106,8 +106,12 @@ INTI = dict(BRACKETS["B2"], mus=(7, 9, 10), combat_start=5, wt=WT_INTI, wb=WT_IN
             att_dmg=(0.75, 1.5), lib_min=21, lib_max=2, cross=0.0, react=0.0,
             # punto 2 (02/12, Juan): a la primera eliminación los rivales suelen tener 25+ de vida. Con 0,9 llegan a ~28
             # (p25 25, p75 33): ~34 si es T6, ~26 en T8, ~12 en T10+.
-            bleed=0.9)
-INTI_VARIANTES = {"Inti B2 lenta": dict(mus=(9, 10, 11)),        # relojes de B2: sensibilidad
+            bleed=0.9,
+            # 02/12 noche (Juan): Blor enderezado bloquea a uno de los atacantes del ataque letal de un rival que no
+            # vuela (se come al más grande: el daño baja 1/n de los atacantes). Antes no frenaba nada del golpe letal.
+            att_block=True)
+INTI_VARIANTES = {"Inti B2 sin bloqueo": dict(att_block=False),     # como antes del 02/12 noche
+                  "Inti B2 lenta": dict(mus=(9, 10, 11)),        # relojes de B2: sensibilidad
                   "Inti B2 sin aire": dict(air=0.0),
                   "Inti B2 sin vida": dict(att_dmg=None),                    # todo ataque letal mata (como el 02/12 a.m.)
                   "Inti B2 Library prudente": dict(lib_min=29, lib_max=1),

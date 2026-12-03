@@ -49,6 +49,8 @@ class TableCfg:
     focus: str = "progress"        # progress: the rival closest to dying; threat: the next rival to win
     rival_spells: float = 1.5      # spells per rival turn (Forgotten Ancient)
     deterrence: float = 0.0        # chance a rival skips attacking us when an untapped Blor of 8+ power waits
+    det_power: int = 8             # poder mínimo de Blor enderezado para disuadir (02/12: sensibilidad de Juan)
+    att_block: bool = False         # sensibilidad (02/12): Blor enderezado bloquea un atacante del ataque letal de un rival
     attack_policy: str = "always"  # always / big:N (only lethal or power >= N) / safe (stay home if the swing back hurts)
     # ---- mesa v2 (14/11) ----
     bracket: str = ""              # "" = mesa v1; "B1".."B5", "B3+B4" = mesa v2 (ver scen.BRACKETS)
@@ -2641,7 +2643,7 @@ class Game:
             self.cross_attack(i)
             return
         b0 = self.blor
-        if cfg.deterrence > 0 and b0 and (not b0.tapped or self.cre_on("Seedborn Muse")) and self.power(False) >= 8 \
+        if cfg.deterrence > 0 and b0 and (not b0.tapped or self.cre_on("Seedborn Muse")) and self.power(False) >= cfg.det_power \
                 and self.can_block(i) and self.rng.random() < cfg.deterrence:
             self.cross_attack(i)
             return
@@ -3421,6 +3423,12 @@ class Game:
                 self._st("mz_partial_us")
             if cfg.att_dmg and th["combat"]:
                 dmg = 40 * self.rng.uniform(*cfg.att_dmg)
+                if cfg.att_block:
+                    b = self.blor
+                    if b and (not b.tapped or self.cre_on("Seedborn Muse")) and self.can_block(i):
+                        n_att = max(1, min(4, 1 + (self.turn - cfg.combat_start) // 2))
+                        dmg -= dmg / n_att                     # Blor se come al atacante más grande
+                        self._st("att_blocked")
                 if self.life > dmg:                            # Inti: no alcanzaba para matarte; te deja herido
                     self.life -= dmg
                     self._st("att_survived")
