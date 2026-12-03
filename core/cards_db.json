@@ -69,6 +69,42 @@
 "Sorcery"
 ]
 },
+"Aerial Predation": {
+"color_identity": "G",
+"generic": 2,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{2}{G}",
+"mv": 3,
+"name": "Aerial Predation",
+"oracle": "Destroy target creature with flying. You gain 2 life.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
+"Aerial Volley": {
+"color_identity": "G",
+"generic": 0,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{G}",
+"mv": 1,
+"name": "Aerial Volley",
+"oracle": "Aerial Volley deals 3 damage divided as you choose among one, two, or three target creatures with flying.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
 "Aerie Ouphes": {
 "color_identity": "G",
 "generic": 4,
@@ -2421,6 +2457,30 @@
 "Creature"
 ]
 },
+"Canopy Spider": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [
+"Reach"
+],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Canopy Spider",
+"oracle": "Reach (This creature can block creatures with flying.)",
+"pips": {
+"G": 1
+},
+"power": "1",
+"subtypes": [
+"Spider"
+],
+"supertypes": [],
+"toughness": "3",
+"types": [
+"Creature"
+]
+},
 "Canyon Slough": {
 "color_identity": "",
 "generic": 0,
@@ -2903,6 +2963,32 @@
 "supertypes": [],
 "types": [
 "Artifact"
+]
+},
+"Cloudthresher": {
+"color_identity": "G",
+"generic": 2,
+"keywords": [
+"Evoke",
+"Flash",
+"Reach"
+],
+"layout": "normal",
+"mana_cost": "{2}{G}{G}{G}{G}",
+"mv": 6,
+"name": "Cloudthresher",
+"oracle": "Flash\nReach\nWhen Cloudthresher enters, it deals 2 damage to each creature with flying and each player.\nEvoke {2}{G}{G} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+"pips": {
+"G": 4
+},
+"power": "7",
+"subtypes": [
+"Elemental"
+],
+"supertypes": [],
+"toughness": "7",
+"types": [
+"Creature"
 ]
 },
 "Coalition Relic": {
@@ -8027,6 +8113,24 @@
 "Sorcery"
 ]
 },
+"Hurricane": {
+"color_identity": "G",
+"generic": 0,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{X}{G}",
+"mv": 1,
+"name": "Hurricane",
+"oracle": "Hurricane deals X damage to each creature with flying and each player.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Sorcery"
+]
+},
 "Hydra's Growth": {
 "color_identity": "G",
 "generic": 2,
@@ -8866,6 +8970,31 @@
 "supertypes": [
 "Legendary"
 ],
+"toughness": "2",
+"types": [
+"Creature"
+]
+},
+"Kraul Harpooner": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [
+"Reach"
+],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Kraul Harpooner",
+"oracle": "Reach\nUndergrowth — When Kraul Harpooner enters, choose up to one target creature with flying you don't control. Kraul Harpooner gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard, then you may have Kraul Harpooner fight that creature.",
+"pips": {
+"G": 1
+},
+"power": "3",
+"subtypes": [
+"Insect",
+"Warrior"
+],
+"supertypes": [],
 "toughness": "2",
 "types": [
 "Creature"
@@ -14434,6 +14563,30 @@
 "Enchantment"
 ]
 },
+"Silklash Spider": {
+"color_identity": "G",
+"generic": 3,
+"keywords": [
+"Reach"
+],
+"layout": "normal",
+"mana_cost": "{3}{G}{G}",
+"mv": 5,
+"name": "Silklash Spider",
+"oracle": "Reach\n{X}{G}{G}: Silklash Spider deals X damage to each creature with flying.",
+"pips": {
+"G": 2
+},
+"power": "2",
+"subtypes": [
+"Spider"
+],
+"supertypes": [],
+"toughness": "7",
+"types": [
+"Creature"
+]
+},
 "Simian Spirit Guide": {
 "color_identity": "R",
 "generic": 2,
@@ -15000,6 +15153,24 @@
 "Artifact"
 ]
 },
+"Spidery Grasp": {
+"color_identity": "G",
+"generic": 2,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{2}{G}",
+"mv": 3,
+"name": "Spidery Grasp",
+"oracle": "Untap target creature. It gets +2/+4 and gains reach until end of turn. (It can block creatures with flying.)",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
 "Spikefield Hazard": {
 "color_identity": "R",
 "faces": [
@@ -15089,6 +15260,24 @@
 "oracle": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nBuyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate a 1/1 green Saproling creature token.",
 "pips": {
 "G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
+]
+},
+"Squall Line": {
+"color_identity": "G",
+"generic": 0,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{X}{G}{G}",
+"mv": 2,
+"name": "Squall Line",
+"oracle": "Squall Line deals X damage to each creature with flying and each player.",
+"pips": {
+"G": 2
 },
 "subtypes": [],
 "supertypes": [],
@@ -16436,6 +16625,32 @@
 "Enchantment"
 ]
 },
+"Thornweald Archer": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [
+"Deathtouch",
+"Reach"
+],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Thornweald Archer",
+"oracle": "Reach, deathtouch",
+"pips": {
+"G": 1
+},
+"power": "2",
+"subtypes": [
+"Elf",
+"Archer"
+],
+"supertypes": [],
+"toughness": "1",
+"types": [
+"Creature"
+]
+},
 "Thought Vessel": {
 "color_identity": "",
 "generic": 2,
@@ -16837,6 +17052,24 @@
 "supertypes": [],
 "types": [
 "Sorcery"
+]
+},
+"Tower Defense": {
+"color_identity": "G",
+"generic": 1,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{1}{G}",
+"mv": 2,
+"name": "Tower Defense",
+"oracle": "Creatures you control get +0/+5 and gain reach until end of turn.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
 ]
 },
 "Toxic Deluge": {
@@ -18143,6 +18376,24 @@
 "Sorcery"
 ]
 },
+"Whirlwind": {
+"color_identity": "G",
+"generic": 2,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{2}{G}{G}",
+"mv": 4,
+"name": "Whirlwind",
+"oracle": "Destroy all creatures with flying.",
+"pips": {
+"G": 2
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Sorcery"
+]
+},
 "Whisper of the Dross": {
 "color_identity": "B",
 "generic": 0,
@@ -18330,6 +18581,24 @@
 "supertypes": [],
 "types": [
 "Sorcery"
+]
+},
+"Windstorm": {
+"color_identity": "G",
+"generic": 0,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{X}{G}",
+"mv": 1,
+"name": "Windstorm",
+"oracle": "Windstorm deals X damage to each creature with flying.",
+"pips": {
+"G": 1
+},
+"subtypes": [],
+"supertypes": [],
+"types": [
+"Instant"
 ]
 },
 "Wingrattle Scarecrow": {

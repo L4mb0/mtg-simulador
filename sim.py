@@ -90,9 +90,18 @@ def resumen(res):
     w = sum(1 for r in res if r["win"])
     turns = sorted(r["turn"] for r in res if r["win"] and r["turn"])
     p, ci = H.win_ci(w, n)
-    return dict(n=n, win=round(p, 4), ci=round(ci, 4),
-                turno=round(sum(turns) / len(turns), 2) if turns else None,
-                mediana=turns[len(turns) // 2] if turns else None)
+    out = dict(n=n, win=round(p, 4), ci=round(ci, 4),
+               turno=round(sum(turns) / len(turns), 2) if turns else None,
+               mediana=turns[len(turns) // 2] if turns else None)
+    if res and "k1" in res[0]:          # 03/12: métricas extra si el adaptador las da (Blor)
+        k1 = [r["k1"] for r in res if r["k1"]]
+        med = lambda v: sorted(v)[len(v) // 2] if v else None
+        out.update(elim1=round(100 * len(k1) / n, 1), t_elim1=round(sum(k1) / len(k1), 2) if k1 else None,
+                   elim1_t7=round(100 * sum(1 for t in k1 if t <= 7) / n, 1),
+                   doble=round(100 * sum(1 for r in res if r["k1"] and r["k2"] == r["k1"]) / n, 1),
+                   p6=med([r["p6"] for r in res if r.get("p6") is not None]),
+                   p8=med([r["p8"] for r in res if r.get("p8") is not None]))
+    return out
 
 
 def main():
@@ -176,11 +185,16 @@ def main():
         return f"{s['win']:5.1f}% ±{s['ci']:.1f}"
     print(f"{a.mazo} · {nombre} · {a.n} partidas por mesa · semilla {seed0}")
     print("  " + " · ".join(f"{m} {fmt(m, s)}" for m, s in out["base"].items()))
+    for m, s in out["base"].items():
+        if "elim1" in s:
+            print(f"    {m}: eliminas a alguien {s['elim1']}% (turno medio {s['t_elim1']}; en T7 o antes {s['elim1_t7']}%) · "
+                  f"doble eliminación {s['doble']}% · poder de Blor T6/T8 (mediana) {s['p6']}/{s['p8']}")
     for etiqueta, res in out["variantes"].items():
         cols = []
         for m, s in res.items():
             unit = " turnos" if m == "goldfish" else ""
-            cols.append(f"{m} {s['dif']:+.1f}{unit} ±{s['dif_ci']:.1f}")
+            extra = f" (elim. T≤7 {s['elim1_t7'] - out['base'][m]['elim1_t7']:+.1f})" if "elim1_t7" in s else ""
+            cols.append(f"{m} {s['dif']:+.1f}{unit} ±{s['dif_ci']:.1f}{extra}")
         print(f"  {etiqueta}: " + " · ".join(cols))
     print(f"  ({out['segundos']} s; detalle en resultados/{os.path.basename(fn)})")
 

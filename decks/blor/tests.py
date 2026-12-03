@@ -678,8 +678,8 @@ def inti_arbiter_pesa_para_la_remocion():
 
 @test
 def inti_con_mucha_vida_sobrevives_al_ataque_letal():
-    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 61; assert not intento(g) and g.life < 31
-    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 30; assert intento(g)
+    g = gi(att_dmg=(0.75, 1.5), att_block=False, army=False); g.life = 61; assert not intento(g) and g.life < 31
+    g = gi(att_dmg=(0.75, 1.5), att_block=False, army=False); g.life = 30; assert intento(g)
 
 @test
 def inti_blor_enderezado_bloquea_parte_del_ataque_letal():
@@ -725,6 +725,39 @@ def mesa_se_vuelve_contra_ti_tras_tu_primera_muerte():
 def inti_b2_blor_bloquea_el_ataque_letal():
     import scen
     assert scen.cfg("Inti B2").att_block and not scen.cfg("Inti B2 sin bloqueo").att_block and not scen.cfg("B2").att_block
+
+def _army(turn=9, **kw):
+    g = gi(turn=turn, att_dmg=(1.0, 1.0), att_block=True, army=True, **kw); g.air = [True, False, False]; g.life = 30
+    g.blor.tapped = True; g._our = False
+    return g
+
+@test
+def ejercito_volador_plummet_solo_baja_un_atacante():
+    g = _army(); g.life = 20; g.hand = ["Plummet"]; n = g.n_att(); assert n == 3
+    assert intento(g) and "Plummet" in g.gy                     # 40 x 2/3 = 26,7 sigue matando con 20 de vida
+    g = _army(turn=5); g.hand = ["Plummet"]; assert g.n_att() == 1 and not intento(g)   # uno solo: lo frena
+
+@test
+def ejercito_volador_windstorm_lo_deshace():
+    g = _army(); g.hand = ["Windstorm"]; assert not intento(g) and g.stats.get("air_wiped")
+    g = _army(); g.dragon = [True, False, False]; g.hand = ["Windstorm"]
+    assert not intento(g) and g.reserve == 4 and g.life < 30       # contra dragones: X=5 mata a todos menos al comandante
+
+@test
+def ejercito_volador_bloqueadores_con_alcance():
+    g = _army(turn=7); g.cres = [Perm(name="Canopy Spider", p=1, x=3, sick=False)]; n = g.n_att()
+    lost = intento(g); assert n == 2 and not lost and g.life == 10   # bloquea a uno de dos: entra la mitad
+
+@test
+def ejercito_volador_whirlwind_en_tu_turno():
+    g = _army(); g._our = True; g.hand = ["Whirlwind"]; g.W = 4; g.rival_next[0] = g.turn
+    g.threat[0] = dict(kind="cre", stoppable=True, visible=True, stopped=False, t=g.turn, combat=True, wtype="combat")
+    g.preempt_air(); assert g.rival_next[0] == -1 and "Whirlwind" in g.gy
+
+@test
+def ejercito_apagado_fuera_de_inti():
+    import scen
+    assert not scen.cfg("Inti B2").army and scen.cfg("Inti B2 ejército").army and not scen.cfg("B2").army
 
 if __name__ == "__main__":
     ok = 0

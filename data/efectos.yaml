@@ -1941,3 +1941,19 @@ Emergent Growth:
   propio: "blor/engine.precombat_sorceries: +5/+5 antes del combate (el 'debe ser bloqueado' no se modela)"
 Study Hall: {}
 Access Tunnel: {}
+# 03/12: contra voladores (Blor, Inti). Con army=True decide el motor; sin army, Aerial Predation es una respuesta como Plummet.
+Aerial Predation:
+  answer: [cre]
+  propio: "solo voladores; gana 2 de vida"
+Whirlwind: {propio: "destruye a todos los voladores (preempt_air)"}
+Hurricane: {propio: "X a cada volador y a cada jugador (preempt_air)"}
+Windstorm: {propio: "instantáneo, X a cada volador (air_answers)"}
+Squall Line: {propio: "instantáneo, X a cada volador y a cada jugador (air_answers)"}
+Cloudthresher: {propio: "destello, alcance; 2 a cada volador y jugador al entrar; evocar 2GG (air_answers)"}
+Aerial Volley: {propio: "3 de daño repartido entre hasta 3 voladores (air_answers)"}
+Tower Defense: {propio: "+0/+5 y alcance a tus criaturas (air_answers)"}
+Spidery Grasp: {propio: "endereza, +2/+4 y alcance (air_answers)"}
+Silklash Spider: {propio: "alcance; XGG: X a cada volador (air_answers)"}
+Thornweald Archer: {propio: "alcance y toque mortal (bloquea)"}
+Canopy Spider: {propio: "alcance (bloquea)"}
+Kraul Harpooner: {propio: "alcance (bloquea); la pelea al entrar no se modela"}

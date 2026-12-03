@@ -507,6 +507,11 @@ card("Taunting Elf")            # 0/1: todos los bloqueadores van al elfo, Blor 
 card("Surestrike Trident")      # dañar a un jugador por la fuerza girando a Blor (con vigilancia, tras el combate); equipar 4
 card("Brass Knuckles")          # se copia al lanzarse; doble golpe con 2+ equipos; equipar 3
 
+# 03/12 (Juan): respuestas a ejércitos de voladores (Inti). El efecto vive en el motor (air_answers, preempt_air).
+for _n in ("Whirlwind", "Hurricane", "Windstorm", "Squall Line", "Cloudthresher", "Aerial Volley", "Silklash Spider",
+           "Thornweald Archer", "Canopy Spider", "Tower Defense", "Spidery Grasp", "Kraul Harpooner", "Aerial Predation"):
+    card(_n)
+
 # Fase 4: los efectos de cada carta (roles, palabras clave, respuestas, rocas...) viven en data/efectos.yaml;
 # aquí quedan coste, tipo y P/T. core/mapeo.py los vuelve a poner con las claves de siempre.
 import os as _os, sys as _sys

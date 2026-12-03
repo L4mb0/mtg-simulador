@@ -51,6 +51,7 @@ class TableCfg:
     deterrence: float = 0.0        # chance a rival skips attacking us when an untapped Blor of 8+ power waits
     det_power: int = 8             # poder mínimo de Blor enderezado para disuadir (02/12: sensibilidad de Juan)
     att_block: bool = False         # sensibilidad (02/12): Blor enderezado bloquea un atacante del ataque letal de un rival
+    army: bool = False             # 03/12 (Juan): los voladores atacan en ejército: matar o bloquear a uno solo baja el daño 1/n
     attack_policy: str = "always"  # always / big:N (only lethal or power >= N) / safe (stay home if the swing back hurts)
     # ---- mesa v2 (14/11) ----
     bracket: str = ""              # "" = mesa v1; "B1".."B5", "B3+B4" = mesa v2 (ver scen.BRACKETS)
@@ -540,8 +541,157 @@ class Game:
     REACH_ATT = {"Lion Umbra", "Reach for the Sky", "Silken Strength", "Spider Umbra", "Short Bow", "The Black Arrow",
                  "Hunter's Blowgun"}         # dan alcance a Blor (Blowgun: solo en el turno rival, que es cuando bloquea)
     REACH_CRE = {"Zopandrel, Hunger Dominus", "Bugenhagen, Wise Elder", "Obelisk Spider", "Poison-Tip Archer",
-                 "Poison Dart Frog", "Clifftop Lookout", "Vinelasher Adept", "Kodama of the West Tree"}
+                 "Poison Dart Frog", "Clifftop Lookout", "Vinelasher Adept", "Kodama of the West Tree",
+                 "Kraul Harpooner", "Thornweald Archer", "Silklash Spider", "Canopy Spider", "Cloudthresher"}
+    # 03/12: respuestas a ejércitos de voladores (Inti). Sin X = coste impreso.
+    AIR_SINGLE = {"Plummet", "Aerial Predation", "Clear Shot", "The Black Arrow"}   # matan a un volador (Black Arrow: dragón)
+    AIR_INSTANT = {"Windstorm", "Squall Line", "Cloudthresher", "Aerial Volley", "Tower Defense", "Spidery Grasp"}
+    AIR_SORCERY = {"Whirlwind", "Hurricane"}
     GY_HATE = {"Scavenging Ooze", "Keen-Eyed Curator", "Tormod's Crypt", "Relic of Progenitus", "Soul-Guide Lantern"}
+
+    def n_att(self, i=None):
+        """atacantes de un rival de combate en su ataque letal (como en el daño de cada turno; tras una barrida, de nuevo)"""
+        start = self.cfg.combat_start if i is None else max(self.cfg.combat_start, self.board_reset[i] + 1)
+        return max(1, min(4, 1 + (self.turn - start) // 2))
+
+    def air_x(self, i):
+        """daño a cada volador que mata al ejército: 2 si son voladores chicos, 5 si son dragones (el comandante 7/7 queda)"""
+        return 5 if self.dragon[i] else 2
+
+    def _pay_mana(self, g, w):
+        """en tu turno, del maná disponible; en el turno rival, de lo que guardaste (reserve)"""
+        if self._our:
+            if not self.can_pay(g, w):
+                return False
+            self.pay(g, w)
+            return True
+        if self.reserve < g + w:
+            return False
+        self.reserve -= g + w
+        return True
+
+    def _pay_spell(self, c, g, w):
+        if not self._pay_mana(g, w):
+            return False
+        self.hand.remove(c); self.gy.append(c); self.cast_stat(c)
+        return True
+
+    def _hurt_rivals(self, x):
+        for j in self.alive():
+            self.opp[j] -= x
+            if self.opp[j] <= 0 and not self.noncombat_ok():
+                self.opp[j] = 1                          # regla 11: no se elimina con daño que no es de combate
+        self.check_win()
+
+    def air_answers(self, i, dmg):
+        """03/12: el ataque letal de un ejército de voladores. Bloquean Blor (si tiene alcance) y las criaturas con
+        alcance; cada una frena a un atacante de n. Si con eso igual te mata, el piloto usa lo que tiene en la mano,
+        de lo más barato a lo más caro, hasta sobrevivir. Devuelve (daño que queda, si el ataque quedó deshecho)."""
+        n = self.n_att(i)
+        k = 0.0
+        b = self.blor
+        if b and (not b.tapped or self.cre_on("Seedborn Muse")) and self.can_block(i):
+            k += 1; self._st("att_blocked")
+        k += sum(1 for q in self.cres if not q.tapped and self.can_block(i, q))
+        left = lambda: 0.0 if k >= n else dmg * (1 - k / n)
+        while left() >= self.life:
+            opts = []
+            for c in set(self.hand):
+                if c in self.AIR_SINGLE:
+                    if c == "The Black Arrow" and not self.dragon[i]:
+                        continue
+                    if c == "Clear Shot" and not b:
+                        continue
+                    g, w = self.cost_of(c); opts.append((g + w, c, g, w, "one"))
+                elif c in ("Windstorm", "Squall Line"):
+                    g, w = self.cost_of(c)
+                    for x in ((7, 5) if self.dragon[i] else (2,)):
+                        opts.append((g + w + x, c, g + x, w, ("wipe" if x >= 7 or not self.dragon[i] else "most") + f":{x}"))
+                elif c == "Cloudthresher":
+                    if not self.dragon[i]:
+                        opts.append((4, c, 2, 2, "wipe:2"))          # evocado
+                    else:
+                        opts.append((6, c, 2, 4, "body"))            # 7/7 con alcance: bloquea a uno
+                elif c == "Aerial Volley" and not self.dragon[i]:
+                    g, w = self.cost_of(c); opts.append((g + w, c, g, w, "three"))
+                elif c == "Tower Defense" and (any(not q.tapped and not self.can_block(i, q) for q in self.cres)
+                                               or (b and not b.tapped and not self.can_block(i))):
+                    g, w = self.cost_of(c); opts.append((g + w, c, g, w, "tower"))
+                elif c == "Spidery Grasp" and b and not self.can_block(i):
+                    g, w = self.cost_of(c); opts.append((g + w, c, g, w, "grasp"))
+            act = [q for q in self.cres if q.name == "Silklash Spider"]
+            if act:
+                x = self.air_x(i) + (2 if self.dragon[i] else 0)
+                opts.append((x + 2, "(act) Silklash Spider", x, 2, f"wipe:{x}"))
+            opts.sort()
+            done = False
+            for cost, c, g, w, eff in opts:
+                if c.startswith("(act)"):
+                    if not self._pay_mana(g, w):
+                        continue
+                    self.cast_stat(c)
+                elif not self._pay_spell(c, g, w):
+                    continue
+                if eff == "one":
+                    k += 1
+                elif eff == "three":
+                    k += 3
+                elif eff == "body":
+                    k += 1; self.life -= 2; self._hurt_rivals(2)
+                elif eff == "tower":
+                    k += sum(1 for q in self.cres if not q.tapped and not self.can_block(i, q)) + \
+                        (1 if b and (not b.tapped) and not self.can_block(i) else 0)
+                elif eff == "grasp":
+                    k += 1
+                else:
+                    kind, x = eff.split(":"); x = int(x)
+                    if c in ("Squall Line",) or c == "Cloudthresher":
+                        self.life -= x; self._hurt_rivals(x)
+                    if kind == "wipe":
+                        self.board_reset[i] = self.turn             # su ejército volador se fue: el daño de cada turno reinicia
+                        self._st("air_wiped"); return 0.0, True
+                    k = max(k, n - 1)
+                self._st("air_answer")
+                done = True
+                break
+            if not done:
+                break
+        if k >= n:
+            return 0.0, True
+        return left(), False
+
+    def preempt_air(self):
+        """03/12: barrida de voladores a velocidad de conjuro (Whirlwind, Hurricane) en tu turno, si un ejército de
+        voladores visible va a intentar ganar en su próximo turno. Deshace los ejércitos voladores (se rearman)."""
+        if not (self.cfg.army and self.mode == "table"):
+            return
+        tgt = []
+        for i in self.alive():
+            if not self.air[i] or self.wtype[i] != "combat" or self.rival_next[i] != self.turn:
+                continue
+            th = self.threat.get(i)
+            if th is None or th["t"] < self.turn - 1:
+                self.roll_threat(i); th = self.threat[i]
+            if th.get("burst") or th["stopped"]:
+                continue
+            tgt.append(i)
+        if not tgt:
+            return
+        need = max(self.air_x(i) for i in tgt)
+        small = not any(self.dragon[i] for i in tgt)
+        opts = (("Whirlwind", 2, 2, 99), ("Windstorm", need, 1, need), ("Hurricane", need, 1, need),
+                ("Squall Line", need, 2, need)) + ((("Cloudthresher", 2, 2, 2),) if small else ())
+        for c, g, w, x in opts:                    # 03/12: los instantáneos también se usan en tu turno, sin guardar maná
+            if c in self.hand and self._pay_spell(c, g, w):
+                if c in ("Hurricane", "Squall Line", "Cloudthresher"):
+                    self.life -= x; self._hurt_rivals(x)
+                for i in self.alive():
+                    if self.air[i] and (x >= 99 or x >= self.air_x(i)):
+                        self.board_reset[i] = self.turn
+                        self.rival_next[i] = -1
+                        self.ready_t[i] = self.turn + self.dly(i) + 1
+                self._st("air_preempt")
+                return
 
     def blor_reach(self):
         return any(a in self.REACH_ATT for a in self.attached())
@@ -1533,6 +1683,10 @@ class Game:
             return False
         if d.get("sans"):
             return False                    # used by preempt
+        if c in self.AIR_INSTANT and c != "Cloudthresher" or c in self.AIR_SORCERY or c in ("Aerial Predation",):
+            return False                    # 03/12: se guardan para el ataque de un ejército volador (air_answers/preempt_air)
+        if c == "Cloudthresher" and any(self.air[i] for i in self.alive()):
+            return False                    # con voladores en mesa se guarda (destello); si no, se baja como criatura
         if t == "aura":
             if not self.blor:
                 return False
@@ -2485,6 +2639,7 @@ class Game:
         self.play_land()
         self.compute_pool()
         self.reserve = self.hold_amount()
+        self.preempt_air()
         self.develop(self.reserve, precombat=True)
         while self.extra_land > 0 and self.play_land():
             self.extra_land -= 1
@@ -3370,6 +3525,8 @@ class Game:
                         ok = False                            # solo voladores
                     elif c == "The Black Arrow" and self.dragon[i]:
                         ok = True                             # flash: 1 de dano a un dragon lo destruye
+                    if cfg.army and self.air[i] and th["combat"] and not d.get("fog"):
+                        ok = False                            # 03/12: contra un ejército volador decide air_answers
                     if d.get("fog") and th["combat"]:
                         ok = True
                     elif fog_only:
@@ -3423,7 +3580,13 @@ class Game:
                 self._st("mz_partial_us")
             if cfg.att_dmg and th["combat"]:
                 dmg = 40 * self.rng.uniform(*cfg.att_dmg)
-                if cfg.att_block:
+                if cfg.army and self.air[i]:
+                    dmg, undone = self.air_answers(i, dmg)
+                    if undone:
+                        self._st("air_stopped")
+                        self.rival_next[i] = self.turn + self.dly(i) + 1
+                        return
+                elif cfg.att_block:
                     b = self.blor
                     if b and (not b.tapped or self.cre_on("Seedborn Muse")) and self.can_block(i):
                         n_att = max(1, min(4, 1 + (self.turn - cfg.combat_start) // 2))
@@ -3701,6 +3864,8 @@ class Game:
     def run(self, max_turns=20):
         while self.turn < max_turns and not self.won and not self.lost:
             self.our_turn()
+            if self.turn in (6, 8) and not self.won and not self.lost:     # 03/12: poder de Blor tras tu turno (métrica)
+                self.stats[f"p{self.turn}"] = self.power(False) if self.blor is not None else 0
             if self.won or self.lost:
                 break
             self.opp_turns()
