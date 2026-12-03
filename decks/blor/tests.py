@@ -710,6 +710,11 @@ def taunting_elf_se_lleva_los_bloqueos():
     g = gi(p_block=1.0); g.cres = [Perm(name="Taunting Elf", p=0, x=1, sick=False)]
     assert g.blocker(0, False) == 0 and not g.cres
 
+@test
+def mesa_se_vuelve_contra_ti_tras_tu_primera_muerte():
+    g = gi(react=1.0, target="open"); p0 = g.p_us()
+    g.stats["kills"].append(1); assert g.p_us() == 1.0 and p0 < 1.0
+
 if __name__ == "__main__":
     ok = 0
     for f in T:

@@ -11,7 +11,9 @@ def _p_us_open(self):
         b = self.blor
         if not b or (b.tapped and not self.cre_on("Seedborn Muse")):
             return 1.0
-        return 0.75 if self.threatening() else 0.25
+        p = 0.75 if self.threatening() else 0.25
+        a = self.archenemy()                       # punto 1 (02/12): tras tu primera eliminacion
+        return p + a * (1 - p) if a else p
     return _p_us(self)
 
 
@@ -74,7 +76,7 @@ for _n, _v in M.MAZMORRA_VARIANTES.items():
     BRACKETS[_n] = dict(MZ, **_v)
 # ---- mesa "Inti B2" (torneo B2 de Inti Tech; 02/12, propuesta) ----
 INTI_KEYS = ("air", "air_dragon", "burst", "edict_rival", "edict_p", "edict_from", "noncombat_from", "w_arbiter", "fog_any",
-             "att_dmg", "lib_min", "lib_max", "cross")
+             "att_dmg", "lib_min", "lib_max", "cross", "react")
 
 
 def _inti(name):

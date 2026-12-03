@@ -118,6 +118,8 @@ class TableCfg:
     lib_min: int = 25              # Sylvan Library: pagas 4 por carta extra si tienes al menos esta vida
     lib_max: int = 1               # cuantas cartas extra pagas por turno (Juan paga 4 a 8)
     cross: float = 0.0             # 02/12: cuando un rival de combate no te ataca, pega a otro rival (esta fraccion del dano)
+    react: float = 0.0             # 02/12 (punto 1): tras tu primera eliminacion la mesa se vuelve contra ti: con 1, te atacan
+                                   # siempre, tu remocion pesa el doble para ellos y dejan de pegarse entre ellos
 
 
 @dataclass
@@ -2560,13 +2562,20 @@ class Game:
         return 0 if best == 99 else best
 
     # ------------------------------------------------------------ rivals
+    def archenemy(self):
+        """punto 1 (02/12): cuanto se vuelve la mesa contra ti tras tu primera eliminacion (0 = nada)"""
+        return self.cfg.react if self.cfg.react and self.stats["kills"] else 0.0
+
     def p_us(self):
         t = self.cfg.target
         if t == "always":
             return 1.0
         if t == "spread":
-            return 1 / 3
-        return 0.75 if self.threatening() else 0.25
+            p = 1 / 3
+        else:
+            p = 0.75 if self.threatening() else 0.25
+        a = self.archenemy()
+        return p + a * (1 - p) if a else p
 
     def rival_dmg(self, i, turn):
         cfg = self.cfg
@@ -2605,7 +2614,7 @@ class Game:
 
     def cross_attack(self, i):
         """02/12: el rival que no te ataca le pega a otro rival (los rivales tambien pierden vida entre ellos)"""
-        if self.cfg.cross <= 0:
+        if self.cfg.cross <= 0 or self.rng.random() < self.archenemy():
             return
         others = [j for j in self.alive() if j != i]
         if not others:
@@ -3482,6 +3491,8 @@ class Game:
             if kinds and k not in kinds:
                 continue
             t = self.our_target(k, i)
+            if t and self.archenemy():
+                t = (t[0] * (1 + self.archenemy()),) + tuple(t[1:])
             if t and t[0] >= thr:
                 cands.append(("us", t[0], k, t[1]))
         if not forced_us:
