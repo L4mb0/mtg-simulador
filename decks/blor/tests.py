@@ -574,6 +574,158 @@ def lotus_bloom_llega_en_tres_mantenimientos():
     g.upkeep(); g.upkeep(); assert g.treas == t0
     g.upkeep(); assert g.treas == t0 + 3
 
+# 24/11: candidatas de EDHREC
+@test
+def force_of_vigor_no_guarda_mana():
+    g = g0(); g.hand = ["Force of Vigor", "Rancor"]
+    assert g.hold_amount() == 0
+    g.hand = ["Force of Vigor"]
+    assert g.hold_amount() == 4
+
+@test
+def force_of_vigor_no_exilia_a_blor():
+    g = g0(); g._our = False; g.hand = ["Force of Vigor", B]
+    assert g.cost_of("Force of Vigor") == (2, 2)
+
+@test
+def great_henge_da_dos_verdes():
+    g = g0(mode="goldfish"); g.arts.append(dict(name="The Great Henge", used=False))
+    for l in g.lands: l["tapped_entry"] = True
+    g.compute_pool(); assert g.W == 2
+
+@test
+def command_beacon_sin_impuesto():
+    g = g0(); g.blor = None; g.blor_zone = "cmd"; g.tax = 4
+    g.lands.append(dict(name="Command Beacon", aura=0, dep=0, tapped_entry=False))
+    assert g.utilities_edhrec(0) and B in g.hand and g.cost_of(B) == (3, 2)
+
+@test
+def super_state_base_nueve_y_salpica():
+    g = g0(); g.auras.append("Super State"); g.blor.counters = 1
+    assert g.power() == 10
+    o = list(g.opp); g._combat_hit = True; g.resolve_hits(0, 0, False, 1)
+    assert g.opp[0] == o[0] - 10 and g.opp[1] == o[1] - 10 and g.cmd[1] == 0
+
+@test
+def court_duplica_si_eres_monarca():
+    g = g0(mode="goldfish"); g.enchs.append("Court of Garenbrig"); g.monarch = True; g.blor.counters = 1
+    g.upkeep(); assert g.blor.counters == 6
+
+# ---- mesa Inti B2 (02/12) ----
+def gi(turn=8, **kw):
+    kw.setdefault("att_dmg", None)
+    g = Game(["Forest"] * 99, random.Random(1), mode="table", cfg=cfg("Inti B2", **kw))
+    g.hand = []; g.turn = turn; g.cres = []
+    g.blor = Perm(name=B, p=3, x=3, sick=False); g.blor_zone = "bf"
+    for _ in range(8):
+        g.lands.append(dict(name="Forest", aura=0, dep=0, tapped_entry=False))
+    g.rem = [[], [], []]; g.wipe_stock = [[], [], []]; g.aem_stock = [[], [], []]; g.cnt_stock = [0, 0, 0]
+    g.wtype = ["combat"] * 3; g.air = [False] * 3; g.dragon = [False] * 3; g.edictor = None
+    return g
+
+def intento(g, i=0, **th):
+    """un intento de victoria de combate del rival i, sin el combate de desgaste ni la remocion"""
+    g.cfg.combat = False
+    g.rival_next[i] = g.turn
+    g.threat[i] = dict(dict(kind="cre", stoppable=True, visible=False, stopped=False, t=g.turn, combat=True,
+                            wtype="combat"), **th)
+    g.reserve = 10
+    g.table_events(i)
+    return g.lost
+
+@test
+def inti_voladores_pasan_sin_alcance():
+    """contra un rival volador, Blor sin alcance no se come a ningun atacante"""
+    vida = []
+    for reach in (False, True):
+        g = gi(target="always", deterrence=0.0); g.air[0] = True; g.life = 40
+        if reach: g.auras.append("Reach for the Sky")
+        g.rival_combat(0); vida.append(40 - g.life)
+    assert vida[0] == 8 and vida[1] == 4, vida
+
+@test
+def inti_turno_explosivo_solo_lo_para_un_fog():
+    g = gi(); g.hand = ["Clear Shot"]; assert intento(g, burst=True)
+    g = gi(); g.hand = ["Root Snare"]; assert not intento(g, burst=True)
+
+@test
+def inti_fog_frena_aunque_no_alcance_la_respuesta():
+    g = gi(); g.hand = ["Clear Shot"]; assert intento(g, stoppable=False)
+    g = gi(); g.hand = ["Root Snare"]; assert not intento(g, stoppable=False)
+
+@test
+def inti_plummet_solo_voladores_y_flecha_contra_dragones():
+    g = gi(); g.hand = ["Plummet"]; assert intento(g)
+    g = gi(); g.air[0] = True; g.hand = ["Plummet"]; assert not intento(g)
+    g = gi(); g.air[0] = True; g.hand = ["The Black Arrow"]; assert intento(g)
+    g = gi(); g.air[0] = g.dragon[0] = True; g.hand = ["The Black Arrow"]; assert not intento(g)
+
+@test
+def inti_return_to_nature_apaga_los_edictos():
+    g = gi(edict_p=1.0); g.edictor = 0; g.hand = ["Return to Nature"]; g.reserve = 5
+    g.cres = [Perm(name="Llanowar Elves", p=1, x=1, sick=False)]
+    g.edict_events(0)
+    assert g.edictor is None and not g.cres and g.blor is not None
+
+@test
+def inti_antes_del_t7_solo_combate():
+    g = gi(turn=4); g.wtype = ["combo"] * 3; g.ready_t = [None] * 3
+    g.roll_attempts(); assert g.rival_next == [-1, -1, -1]
+
+@test
+def inti_arbiter_pesa_para_la_remocion():
+    assert gi().w_perm("Silent Arbiter") == 0.8 and g0().w_perm("Silent Arbiter") == 0.4
+
+@test
+def inti_con_mucha_vida_sobrevives_al_ataque_letal():
+    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 61; assert not intento(g) and g.life < 31
+    g = gi(att_dmg=(0.75, 1.5), att_block=False); g.life = 30; assert intento(g)
+
+@test
+def inti_blor_enderezado_bloquea_parte_del_ataque_letal():
+    g = gi(att_dmg=(1.0, 1.0), att_block=True); g.life = 30; g.blor.tapped = False
+    lost = intento(g); assert g.stats.get("att_blocked") and (not lost), (lost, g.life)
+    g = gi(att_dmg=(1.0, 1.0), att_block=True); g.life = 30; g.blor.tapped = True; assert intento(g)
+
+@test
+def inti_library_paga_hasta_ocho():
+    g = gi(); g.enchs.append("Sylvan Library"); g.life = 30; g.library = ["Forest"] * 20
+    g.cfg.lib_min, g.cfg.lib_max = 21, 2
+    n = len(g.hand); g.our_turn(); assert g.life == 22 and len(g.hand) >= n + 2, (g.life, len(g.hand) - n)
+
+# ---- 02/12: rematar fuera de combate y multiplicadores ----
+@test
+def ram_through_remata_con_el_exceso():
+    g = gi(); g.hand = ["Ram Through"]; g.opp = [10, 40, 40]; g.temp = 9; g.W = 5   # Blor 3+9 = 12: exceso 10
+    g.noncombat_finish(); assert g.opp[0] <= 0 and "Ram Through" not in g.hand
+    g = gi(turn=5); g.hand = ["Ram Through"]; g.opp = [10, 40, 40]; g.temp = 9  # Inti: antes del T7 no
+    g.noncombat_finish(); assert g.opp[0] == 10
+
+@test
+def trident_con_vigilancia_dana_tras_el_combate():
+    g = gi(); g.equips.append(dict(name="Surestrike Trident", on=True)); g.opp = [30, 40, 40]; g.temp = 7
+    g.noncombat_finish(); assert g.opp[0] == 20 and g.blor.tapped and not g.equips[-1]["on"]
+
+@test
+def brass_knuckles_doble_golpe_con_dos_equipos():
+    g = gi(); g.equips.append(dict(name="Brass Knuckles", on=True)); assert not g.double_strike()
+    g.equips.append(dict(name="Brass Knuckles", on=True, token=True)); assert g.double_strike()
+
+@test
+def taunting_elf_se_lleva_los_bloqueos():
+    g = gi(p_block=1.0); g.cres = [Perm(name="Taunting Elf", p=0, x=1, sick=False)]
+    assert g.blocker(0, False) == 0 and not g.cres
+
+@test
+def mesa_se_vuelve_contra_ti_tras_tu_primera_muerte():
+    g = gi(react=1.0, target="open"); p0 = g.p_us()
+    g.stats["kills"].append(1); assert g.p_us() == 1.0 and p0 < 1.0
+
+@test
+def inti_b2_blor_bloquea_el_ataque_letal():
+    import scen
+    assert scen.cfg("Inti B2").att_block and not scen.cfg("Inti B2 sin bloqueo").att_block and not scen.cfg("B2").att_block
+
 if __name__ == "__main__":
     ok = 0
     for f in T:

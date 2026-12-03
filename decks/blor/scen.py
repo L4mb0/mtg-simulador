@@ -11,7 +11,9 @@ def _p_us_open(self):
         b = self.blor
         if not b or (b.tapped and not self.cre_on("Seedborn Muse")):
             return 1.0
-        return 0.75 if self.threatening() else 0.25
+        p = 0.75 if self.threatening() else 0.25
+        a = self.archenemy()                       # punto 1 (02/12): tras tu primera eliminacion
+        return p + a * (1 - p) if a else p
     return _p_us(self)
 
 
@@ -72,6 +74,21 @@ MZ = dict(BASE, **M.cfg_v2("Mazmorra"), mz=True, spread=_Z["spread"])
 BRACKETS["Mazmorra"] = MZ
 for _n, _v in M.MAZMORRA_VARIANTES.items():
     BRACKETS[_n] = dict(MZ, **_v)
+# ---- mesa "Inti B2" (torneo B2 de Inti Tech; 02/12, propuesta) ----
+INTI_KEYS = ("air", "air_dragon", "burst", "edict_rival", "edict_p", "edict_from", "noncombat_from", "w_arbiter", "fog_any",
+             "att_dmg", "lib_min", "lib_max", "cross", "react", "bleed", "att_block")
+
+
+def _inti(name):
+    v = M.bracket(name)
+    e = v["edict_share"]
+    rem_types = (("cre", 0.55 - (e - 0.05) / 2), ("any", 0.20), ("ae", 0.20 - (e - 0.05) / 2), ("edict", e))
+    return dict(BASE, **M.cfg_v2(name), combat_start=v["combat_start"], rem_types=rem_types,
+                **{k: v[k] for k in INTI_KEYS})
+
+
+for _n in ["Inti B2"] + list(M.INTI_VARIANTES):
+    BRACKETS[_n] = _inti(_n)
 SCEN.update(BRACKETS)
 
 

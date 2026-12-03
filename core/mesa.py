@@ -83,6 +83,44 @@ MAZMORRA_VARIANTES = {"Mazmorra optimista": dict(mus=(4, 5, 7)), "Mazmorra pesim
 SIN_MAZMORRA = {"giada", "blight"}
 
 
+# ---------------------------------------------------------------- Inti B2 (torneo B2 de Inti Tech, Lima)
+# Reglas de la tienda en claude/reglas-intitech-b2.md. Valores aprobados por Juan el 02/12 (las partidas duraron de 7
+# a 10-12 turnos). Parte de B2 y agrega
+# lo que Juan vio el 01/12 (4 partidas con Blor): un rival rápido de combate (Ureni le pegó 22 por el aire en T5),
+# rivales voladores, un turno explosivo desde el cementerio (Living Death), edictos que vuelven del cementerio y
+# Silent Arbiter quitado apenas baja. Regla 11 de la tienda: antes del T7 solo se gana por combate.
+WT_INTI = (("combat", 0.85), ("dmg", 0.05), ("loss", 0.05), ("combo", 0.05))   # Juan: casi todo es combate en B2
+INTI = dict(BRACKETS["B2"], mus=(7, 9, 10), combat_start=5, wt=WT_INTI, wb=WT_INTI,
+            air=0.35,            # rival de combate volador (dragones, ángeles, espíritus)
+            air_dragon=0.5,      # de esos, comandante dragón (Ureni)
+            burst=0.25,          # intentos de combate que salen de golpe del cementerio o la mano
+            edict_rival=0.25,    # 1 de las 4 mesas tuvo un rival de edictos repetibles
+            edict_p=0.35, edict_from=3,
+            edict_share=0.15,    # edictos entre la remoción puntual (B2: 0,05)
+            noncombat_from=7,    # regla 11
+            w_arbiter=0.8,       # Silent Arbiter se lo quitan apenas lo ven
+            fog_any=True,        # un fog frena cualquier ataque letal
+            # 02/12 tarde (vínculo vital, Juan): un ataque letal no es infinito. Trae 40 x U(0,75; 1,5) de daño
+            # (30 a 60): con 40 de vida te mata 2 de cada 3; con 22, siempre (Ureni le pegó 22 en T5 tras pagar
+            # vida con Sylvan Library). Sylvan Library a lo Juan: paga 4 u 8 por turno mientras tenga 21+.
+            att_dmg=(0.75, 1.5), lib_min=21, lib_max=2, cross=0.0, react=0.0,
+            # punto 2 (02/12, Juan): a la primera eliminación los rivales suelen tener 25+ de vida. Con 0,9 llegan a ~28
+            # (p25 25, p75 33): ~34 si es T6, ~26 en T8, ~12 en T10+.
+            bleed=0.9,
+            # 02/12 noche (Juan): Blor enderezado bloquea a uno de los atacantes del ataque letal de un rival que no
+            # vuela (se come al más grande: el daño baja 1/n de los atacantes). Antes no frenaba nada del golpe letal.
+            att_block=True)
+INTI_VARIANTES = {"Inti B2 sin bloqueo": dict(att_block=False),     # como antes del 02/12 noche
+                  "Inti B2 lenta": dict(mus=(9, 10, 11)),        # relojes de B2: sensibilidad
+                  "Inti B2 sin aire": dict(air=0.0),
+                  "Inti B2 sin vida": dict(att_dmg=None),                    # todo ataque letal mata (como el 02/12 a.m.)
+                  "Inti B2 Library prudente": dict(lib_min=29, lib_max=1),
+                  "Inti B2 sin desgaste": dict(bleed=0.0),  # como antes del punto 2: los rivales no se quitan vida
+                  "Inti B2 con cruce": dict(cross=0.5),   # 02/12, primer intento (no baja la vida: se reemplazó por bleed)
+                  "Inti B2 reaccion": dict(cross=0.5, react=0.5),       # punto 1: la mesa se vuelve contra ti tras tu 1.a muerte
+                  "Inti B2 reaccion fuerte": dict(cross=0.5, react=1.0)}   # solo 1 carta extra y con 29+ de vida
+
+
 def bracket(name):
     """Parámetros de una mesa (bracket o Mazmorra y sus variantes)."""
     if name in BRACKETS:
@@ -91,6 +129,10 @@ def bracket(name):
         return MAZMORRA
     if name in MAZMORRA_VARIANTES:
         return dict(MAZMORRA, **MAZMORRA_VARIANTES[name])
+    if name == "Inti B2":
+        return INTI
+    if name in INTI_VARIANTES:
+        return dict(INTI, **INTI_VARIANTES[name])
     raise KeyError(name)
 
 
