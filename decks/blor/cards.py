@@ -500,6 +500,13 @@ for _n in ("Ancient Brontodon", "Emergent Growth", "Prey Upon", "Rabid Bite", "R
            "Potioner's Trove", "Oasis Gardener"):
     card(_n)
 
+# 02/12 (lista de Juan: mordiscos, señuelos, toque mortal, multiplicadores)
+card("Gorgon Flail")            # +1/+1 y toque mortal; equipar 2
+card("Nemesis Mask")            # todas las criaturas que pueden bloquear al equipado lo hacen (Lure en equipo)
+card("Taunting Elf")            # 0/1: todos los bloqueadores van al elfo, Blor pasa libre (el elfo muere)
+card("Surestrike Trident")      # dañar a un jugador por la fuerza girando a Blor (con vigilancia, tras el combate); equipar 4
+card("Brass Knuckles")          # se copia al lanzarse; doble golpe con 2+ equipos; equipar 3
+
 # Fase 4: los efectos de cada carta (roles, palabras clave, respuestas, rocas...) viven en data/efectos.yaml;
 # aquí quedan coste, tipo y P/T. core/mapeo.py los vuelve a poner con las claves de siempre.
 import os as _os, sys as _sys

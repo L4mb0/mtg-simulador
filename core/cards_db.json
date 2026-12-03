@@ -2070,6 +2070,26 @@
 "Enchantment"
 ]
 },
+"Brass Knuckles": {
+"color_identity": "",
+"generic": 4,
+"keywords": [
+"Equip"
+],
+"layout": "normal",
+"mana_cost": "{4}",
+"mv": 4,
+"name": "Brass Knuckles",
+"oracle": "When you cast this spell, copy it. (The copy becomes a token.)\nEquipped creature has double strike as long as two or more Equipment are attached to it.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+"pips": {},
+"subtypes": [
+"Equipment"
+],
+"supertypes": [],
+"types": [
+"Artifact"
+]
+},
 "Brass Squire": {
 "color_identity": "",
 "generic": 3,
@@ -6890,6 +6910,26 @@
 "Creature"
 ]
 },
+"Gorgon Flail": {
+"color_identity": "",
+"generic": 2,
+"keywords": [
+"Equip"
+],
+"layout": "normal",
+"mana_cost": "{2}",
+"mv": 2,
+"name": "Gorgon Flail",
+"oracle": "Equipped creature gets +1/+1 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy that creature.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+"pips": {},
+"subtypes": [
+"Equipment"
+],
+"supertypes": [],
+"types": [
+"Artifact"
+]
+},
 "Gorgon's Head": {
 "color_identity": "",
 "generic": 1,
@@ -10837,6 +10877,26 @@
 "toughness": "6",
 "types": [
 "Creature"
+]
+},
+"Nemesis Mask": {
+"color_identity": "",
+"generic": 3,
+"keywords": [
+"Equip"
+],
+"layout": "normal",
+"mana_cost": "{3}",
+"mv": 3,
+"name": "Nemesis Mask",
+"oracle": "All creatures able to block equipped creature do so.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery. This card enters unattached and stays on the battlefield if the creature leaves.)",
+"pips": {},
+"subtypes": [
+"Equipment"
+],
+"supertypes": [],
+"types": [
+"Artifact"
 ]
 },
 "Nest of Scarabs": {
@@ -15359,6 +15419,26 @@
 "Enchantment"
 ]
 },
+"Surestrike Trident": {
+"color_identity": "",
+"generic": 2,
+"keywords": [
+"Equip"
+],
+"layout": "normal",
+"mana_cost": "{2}",
+"mv": 2,
+"name": "Surestrike Trident",
+"oracle": "Equipped creature has first strike and \"{T}, Unattach Surestrike Trident: This creature deals damage equal to its power to target player or planeswalker.\"\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery. This card enters unattached and stays on the battlefield if the creature leaves.)",
+"pips": {},
+"subtypes": [
+"Equipment"
+],
+"supertypes": [],
+"types": [
+"Artifact"
+]
+},
 "Survival of the Fittest": {
 "color_identity": "G",
 "generic": 1,
@@ -15827,6 +15907,28 @@
 ],
 "types": [
 "Artifact"
+]
+},
+"Taunting Elf": {
+"color_identity": "G",
+"generic": 0,
+"keywords": [],
+"layout": "normal",
+"mana_cost": "{G}",
+"mv": 1,
+"name": "Taunting Elf",
+"oracle": "All creatures able to block Taunting Elf do so.",
+"pips": {
+"G": 1
+},
+"power": "0",
+"subtypes": [
+"Elf"
+],
+"supertypes": [],
+"toughness": "1",
+"types": [
+"Creature"
 ]
 },
 "Teacher's Pest": {

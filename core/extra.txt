@@ -111,3 +111,8 @@ Root Snare
 Plummet
 Clear Shot
 Manaweft Sliver
+Gorgon Flail
+Nemesis Mask
+Taunting Elf
+Surestrike Trident
+Brass Knuckles

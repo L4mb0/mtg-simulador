@@ -687,6 +687,29 @@ def inti_library_paga_hasta_ocho():
     g.cfg.lib_min, g.cfg.lib_max = 21, 2
     n = len(g.hand); g.our_turn(); assert g.life == 22 and len(g.hand) >= n + 2, (g.life, len(g.hand) - n)
 
+# ---- 02/12: rematar fuera de combate y multiplicadores ----
+@test
+def ram_through_remata_con_el_exceso():
+    g = gi(); g.hand = ["Ram Through"]; g.opp = [10, 40, 40]; g.temp = 9; g.W = 5   # Blor 3+9 = 12: exceso 10
+    g.noncombat_finish(); assert g.opp[0] <= 0 and "Ram Through" not in g.hand
+    g = gi(turn=5); g.hand = ["Ram Through"]; g.opp = [10, 40, 40]; g.temp = 9  # Inti: antes del T7 no
+    g.noncombat_finish(); assert g.opp[0] == 10
+
+@test
+def trident_con_vigilancia_dana_tras_el_combate():
+    g = gi(); g.equips.append(dict(name="Surestrike Trident", on=True)); g.opp = [30, 40, 40]; g.temp = 7
+    g.noncombat_finish(); assert g.opp[0] == 20 and g.blor.tapped and not g.equips[-1]["on"]
+
+@test
+def brass_knuckles_doble_golpe_con_dos_equipos():
+    g = gi(); g.equips.append(dict(name="Brass Knuckles", on=True)); assert not g.double_strike()
+    g.equips.append(dict(name="Brass Knuckles", on=True, token=True)); assert g.double_strike()
+
+@test
+def taunting_elf_se_lleva_los_bloqueos():
+    g = gi(p_block=1.0); g.cres = [Perm(name="Taunting Elf", p=0, x=1, sick=False)]
+    assert g.blocker(0, False) == 0 and not g.cres
+
 if __name__ == "__main__":
     ok = 0
     for f in T:

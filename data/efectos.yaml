@@ -1614,6 +1614,18 @@ Tanuki Transplanter: {equip: 3}
 Nightshade Peddler: {}
 Quietus Spike: {equip: 3}
 Gorgon's Head: {equip: 2}
+Gorgon Flail:
+  equip: 2
+  power_bonus: 1
+Nemesis Mask:
+  equip: 3
+Taunting Elf: {}
+Surestrike Trident:
+  equip: 4
+  propio: "blor/engine.trident_finish: tras el combate con vigilancia, dano = fuerza a un rival (no es de comandante)"
+Brass Knuckles:
+  equip: 3
+  propio: "blor/engine.double_strike con 2+ equipos; al lanzarse entra una copia (ficha)"
 Hunter's Blowgun: {equip: 2, power_bonus: 1}
 The Black Arrow: {equip: 1, power_bonus: 1}
 Lure: {}

@@ -402,6 +402,8 @@ class Game:
         return self.power(temp=False)  # close enough: same bonuses (Rancor/Hammer differences ignored)
 
     def double_strike(self):
+        if self.equip_on_blor("Brass Knuckles") and sum(1 for e in self.equips if e["on"]) >= 2:
+            return True
         return any(self.equip_on_blor(n) for n in DOUBLE_STRIKE) or \
             any(e["name"] == "Gavel of the Righteous" and e["on"] and e.get("ctr", 0) >= 4 for e in self.equips)
 
@@ -411,7 +413,7 @@ class Game:
 
     def deathtouch(self):
         return self.equip_on_blor("Basilisk Collar") or self.deathtouch_ctr or self.cre_on("Ohran Frostfang") or \
-            self.cre_on("Nightshade Peddler") or self.equip_on_blor("Quietus Spike") or self.equip_on_blor("Gorgon's Head") or \
+            self.cre_on("Nightshade Peddler") or self.equip_on_blor("Quietus Spike") or self.equip_on_blor("Gorgon's Head") or self.equip_on_blor("Gorgon Flail") or \
             (self.equip_on_blor("Hunter's Blowgun") and self._our) or (self.art_on("Bow of Nylea") and self._our)
 
     def infect(self):
@@ -1076,6 +1078,8 @@ class Game:
             self.put_artifact(c)
         elif t == "equip":
             self.equips.append(dict(name=c, on=False))
+            if c == "Brass Knuckles":                  # al lanzarse se copia: una segunda (ficha)
+                self.equips.append(dict(name=c, on=False, token=True))
             if C[c].get("germ"):
                 self.make_token("Germ token", 0, 4 if c == "Batterskull" else 1)
                 self.equips[-1]["germ"] = True
@@ -1485,7 +1489,9 @@ class Game:
                 "Genji Glove": p0 * (3 if not ds else 2), "Leyline Axe": 1 + (p0 + 1) * (0 if ds else 1),
                 "Inquisitor's Flail": p0 * (2 if ds else 1), "Basilisk Collar": 2.5, "Power Fist": 3,
                 "Whispersilk Cloak": 0.45 * p0, "Tanuki Transplanter": 1 + 0.3 * p0, "Quietus Spike": 2.5 + 0.3 * p0,
-                "Gorgon's Head": 2, "Hunter's Blowgun": 2.5, "Conqueror's Flail": 1.5, "Hammer of Nazahn": 3, "Darksteel Plate": 0.3,
+                "Gorgon's Head": 2, "Gorgon Flail": 3, "Nemesis Mask": 4 if self.deathtouch() else -1,
+                "Surestrike Trident": (0.9 if self.vigilance() else 0.15) * p0,
+                "Brass Knuckles": (p0 if sum(1 for e in self.equips if e["on"]) >= 1 else 0.5) * (0 if ds else 1), "Hunter's Blowgun": 2.5, "Conqueror's Flail": 1.5, "Hammer of Nazahn": 3, "Darksteel Plate": 0.3,
                 "Bone Sabres": 5, "Gavel of the Righteous": self._gavel_gain(p0, ds), "Grafted Exoskeleton": 2 + p0 * 1.1, "Pariah's Shield": 3,
                 "Swiftfoot Boots": 3 if self.blor.sick else 0.5, "Lightning Greaves": 3 if self.blor.sick else 0.5,
                 "Mask of Memory": 2, "Umezawa's Jitte": 4, "Tarrian's Soulcleaver": 2,
@@ -1496,7 +1502,8 @@ class Game:
                 "Haunted Cloak": 3 if self.blor.sick else 1.5, "Captain America's Shield": 1.5 + 0.3 * p0,
                 "Brotherhood Regalia": 1 + 0.45 * p0, "Vibranium Strike Gauntlets": 5, "The Aetherspark": 3,
                 "Excalibur, Sword of Eden": 11, "Batterskull": 7, "Flayer Husk": 1, "Nettlecyst": self.n_art_ench() + 1, "Short Bow": 2.5, "Long-Lost Lances": 3.5}.get(n, EQUIP_FLAT.get(n, 0))
-        if n in ("Fireshrieker", "Genji Glove", "Leyline Axe", "Inquisitor's Flail", "Grafted Exoskeleton"):
+        if n in ("Fireshrieker", "Genji Glove", "Leyline Axe", "Inquisitor's Flail", "Grafted Exoskeleton", "Brass Knuckles",
+                 "Surestrike Trident"):
             return gain
         if "Strong Back" in self.auras:
             gain += 2
@@ -1938,7 +1945,11 @@ class Game:
             return 0
         if self.board_reset[i] >= self.turn - 1:
             return 0
-        if "Lure" in self.auras:                  # todas las criaturas que pueden bloquear lo hacen
+        for q in list(self.cres):                 # Taunting Elf ataca con Blor: todos lo bloquean a el y muere
+            if q.name == "Taunting Elf" and not q.sick and not q.tapped:
+                self.cres.remove(q); self.gy.append("Taunting Elf"); self._st("taunting_elf")
+                return 0
+        if "Lure" in self.auras or self.equip_on_blor("Nemesis Mask"):   # todas las que pueden bloquear lo hacen
             n = min(4, 1 + self.turn // 3)
             self._nblock = n
             self._lure = (i, n)
@@ -2234,11 +2245,53 @@ class Game:
             if self.cfg.mus and self.wtype[i] == "combat" and self.opp[i] > 0:
                 self.ready_t[i] = max(self.ready_t[i] or 0, self.turn + self.cfg.delay)
         self._lure = None
+        self.noncombat_finish()
         self.after_combat()
         # Genji Glove: extra combat (first combat only)
         if not extra and self.equip_on_blor("Genji Glove") and self.alive() and self.blor:
             self.blor.tapped = False
             self.combat(extra=True)
+
+    def noncombat_ok(self):
+        """Inti regla 11: antes del T7 no se elimina a nadie con dano que no sea de combate"""
+        return not self.cfg.noncombat_from or self.turn >= self.cfg.noncombat_from
+
+    def noncombat_finish(self):
+        """02/12 (Juan): Ram Through y Surestrike Trident para rematar fuera de combate (no es dano de comandante)"""
+        if not self.blor or not self.alive() or self.mode != "table":
+            return
+        P = self.power()
+        if self.equip_on_blor("Surestrike Trident") and not self.blor.tapped:
+            # con vigilancia: se gira despues del combate y desanexa el tridente
+            alive = self.alive()
+            kill = [j for j in alive if 0 < self.opp[j] <= P]
+            ok = self.noncombat_ok() or not kill
+            if ok and P >= 4:
+                j = min(kill, key=lambda j: self.opp[j]) if kill else min(alive, key=lambda j: self.opp[j])
+                self.opp[j] -= P
+                if self.lifelink():
+                    self.life += P
+                self.blor.tapped = True
+                for e in self.equips:
+                    if e["name"] == "Surestrike Trident" and e["on"]:
+                        e["on"] = False
+                        break
+                self._st("trident_dmg")
+                self.check_win()
+        if "Ram Through" in self.hand and self.blor and self.noncombat_ok():
+            g, w = self.cost_of("Ram Through")
+            ex = P - 2                                     # sobre una criatura chica: el exceso va a su controlador
+            kill = [j for j in self.alive() if 0 < self.opp[j] <= ex and self.board_reset[j] < self.turn - 1]
+            if kill and self.can_pay(g, w):
+                j = min(kill, key=lambda j: self.opp[j])
+                self.pay(g, w)
+                self.hand.remove("Ram Through"); self.gy.append("Ram Through")
+                self.cast_stat("Ram Through (remata)")
+                self.opp[j] -= ex
+                if self.lifelink():
+                    self.life += ex
+                self._st("ram_kill")
+                self.check_win()
 
     def resolve_hits(self, tgt, block, ds, mult):
         steps = 2 if ds else 1
