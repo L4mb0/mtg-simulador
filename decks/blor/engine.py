@@ -117,6 +117,7 @@ class TableCfg:
                                    # vida que eso, sobrevives. None = todo intento no frenado te mata (las otras mesas)
     lib_min: int = 25              # Sylvan Library: pagas 4 por carta extra si tienes al menos esta vida
     lib_max: int = 1               # cuantas cartas extra pagas por turno (Juan paga 4 a 8)
+    cross: float = 0.0             # 02/12: cuando un rival de combate no te ataca, pega a otro rival (esta fraccion del dano)
 
 
 @dataclass
@@ -2167,6 +2168,25 @@ class Game:
             self.temp += self.power()
         if getattr(self, "_hulk_double", False):
             self.temp += self.power(); self._hulk_double = False
+        # Juan (02/12): Ram Through al inicio del combate (ya duplicado) sobre el rival bajo de vida; el combate va a otro
+        if self.mode == "table" and "Ram Through" in self.hand and self.noncombat_ok() and len(self.alive()) >= 2:
+            ex = self.power() - 2
+            g_, w_ = self.cost_of("Ram Through")
+            cand = [j for j in self.alive() if 0 < self.opp[j] <= ex and self.board_reset[j] < self.turn - 1]
+            if cand and self.can_pay(g_, w_):
+                j = min(cand, key=lambda j: self.opp[j])
+                self.pay(g_, w_)
+                self.hand.remove("Ram Through"); self.gy.append("Ram Through")
+                self.cast_stat("Ram Through (antes del combate)")
+                self.opp[j] -= ex
+                if self.lifelink():
+                    self.life += ex
+                self._st("ram_kill_pre")
+                self.check_win()
+                if not self.alive():
+                    return
+                if j == tgt:
+                    tgt = self.focus_target()
         # Rogue's Passage
         self.passage = False
         if self.mode == "table" and any(l["name"] == "Rogue's Passage" for l in self.lands) and \
@@ -2583,6 +2603,18 @@ class Game:
                 return True
         return False
 
+    def cross_attack(self, i):
+        """02/12: el rival que no te ataca le pega a otro rival (los rivales tambien pierden vida entre ellos)"""
+        if self.cfg.cross <= 0:
+            return
+        others = [j for j in self.alive() if j != i]
+        if not others:
+            return
+        j = self.rng.choice(others)
+        d = self.cfg.cross * self.rival_dmg(i, self.turn)
+        self.opp[j] = max(1, self.opp[j] - d)          # no lo matan ellos (simplificacion): queda a tiro tuyo
+        self._st("cross_dmg")
+
     def rival_combat(self, i):
         cfg = self.cfg
         if not cfg.combat or self.turn < cfg.combat_start or self.opp[i] <= 0:
@@ -2595,10 +2627,12 @@ class Game:
         if self.ring_prot:
             return
         if self.rng.random() >= self.p_us():
+            self.cross_attack(i)
             return
         b0 = self.blor
         if cfg.deterrence > 0 and b0 and (not b0.tapped or self.cre_on("Seedborn Muse")) and self.power(False) >= 8 \
                 and self.can_block(i) and self.rng.random() < cfg.deterrence:
+            self.cross_attack(i)
             return
         dmg = self.rival_dmg(i, self.turn)
         if dmg <= 0:

@@ -103,11 +103,12 @@ INTI = dict(BRACKETS["B2"], mus=(7, 9, 10), combat_start=5, wt=WT_INTI, wb=WT_IN
             # 02/12 tarde (vínculo vital, Juan): un ataque letal no es infinito. Trae 40 x U(0,75; 1,5) de daño
             # (30 a 60): con 40 de vida te mata 2 de cada 3; con 22, siempre (Ureni le pegó 22 en T5 tras pagar
             # vida con Sylvan Library). Sylvan Library a lo Juan: paga 4 u 8 por turno mientras tenga 21+.
-            att_dmg=(0.75, 1.5), lib_min=21, lib_max=2)
+            att_dmg=(0.75, 1.5), lib_min=21, lib_max=2, cross=0.0)
 INTI_VARIANTES = {"Inti B2 lenta": dict(mus=(9, 10, 11)),        # relojes de B2: sensibilidad
                   "Inti B2 sin aire": dict(air=0.0),
                   "Inti B2 sin vida": dict(att_dmg=None),                    # todo ataque letal mata (como el 02/12 a.m.)
-                  "Inti B2 Library prudente": dict(lib_min=29, lib_max=1)}   # solo 1 carta extra y con 29+ de vida
+                  "Inti B2 Library prudente": dict(lib_min=29, lib_max=1),
+                  "Inti B2 con cruce": dict(cross=0.5)}   # 02/12, propuesta: los rivales se pegan entre ellos   # solo 1 carta extra y con 29+ de vida
 
 
 def bracket(name):

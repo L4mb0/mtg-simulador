@@ -74,7 +74,7 @@ for _n, _v in M.MAZMORRA_VARIANTES.items():
     BRACKETS[_n] = dict(MZ, **_v)
 # ---- mesa "Inti B2" (torneo B2 de Inti Tech; 02/12, propuesta) ----
 INTI_KEYS = ("air", "air_dragon", "burst", "edict_rival", "edict_p", "edict_from", "noncombat_from", "w_arbiter", "fog_any",
-             "att_dmg", "lib_min", "lib_max")
+             "att_dmg", "lib_min", "lib_max", "cross")
 
 
 def _inti(name):
