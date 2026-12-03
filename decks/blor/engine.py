@@ -118,6 +118,8 @@ class TableCfg:
     lib_min: int = 25              # Sylvan Library: pagas 4 por carta extra si tienes al menos esta vida
     lib_max: int = 1               # cuantas cartas extra pagas por turno (Juan paga 4 a 8)
     cross: float = 0.0             # 02/12: cuando un rival de combate no te ataca, pega a otro rival (esta fraccion del dano)
+    bleed: float = 0.0             # punto 2 (02/12): vida que cada rival pierde por la mesa (no por ti) en su turno t:
+                                   # bleed x (t-2) x U(0,2) desde el T3; con 0,7 llegan a ~25-30 a tu primera muerte
     react: float = 0.0             # 02/12 (punto 1): tras tu primera eliminacion la mesa se vuelve contra ti: con 1, te atacan
                                    # siempre, tu remocion pesa el doble para ellos y dejan de pegarse entre ellos
 
@@ -3681,6 +3683,9 @@ class Game:
                     self.mz_events(i)
                     if self.lost:
                         return
+                if self.cfg.bleed and self.turn >= 3:     # punto 2: los rivales tambien se pegan entre ellos
+                    d = self.cfg.bleed * (self.turn - 2) * self.rng.uniform(0, 2)
+                    self.opp[i] = max(1, self.opp[i] - d)   # no se matan entre ellos (simplificacion)
                 if self.edictor is not None:
                     self.edict_events(i)
                 self.table_events(i)
