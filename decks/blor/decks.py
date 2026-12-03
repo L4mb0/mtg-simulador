@@ -287,13 +287,12 @@ PLAN = [
            ("Bugenhagen, Wise Elder", "Adventurous Impulse")]),
     ("4", [("Bone Sabres", "Selvala, Heart of the Wilds"), ("Staff of Titania", "Colossus Hammer"),
            ("Crystalline Armor", "Flourishing Strike"), ("Indomitable Might", "The Black Arrow"),
-           ("Ancestral Mask", "Hexhaven Invigorator")]),
+           ("Ancestral Mask", "Gavel of the Righteous")]),
     ("5", [("Rampant Growth", "Twitching Doll"), ("Nature's Lore", "Hunter's Blowgun"), ("Utopia Sprawl", "Moss Diamond"),
            ("Fyndhorn Elves", "Fertilid"), ("Basilisk Collar", "Prey Upon"), ("Belt of Giant Strength", "Rabid Bite")]),
     ("6", [("Skyshroud Claim", "Skullclamp"), ("Castle Garenbrig", "Path of Ancestry")]),
     ("7", [("Power Fist", "Implement of Ferocity"), ("Necklace of Girion", "Long-Lost Lances"),
-           ("Birds of Paradise", "The Earth Crystal"), ("Berserk", "Gaea's Embrace"), ("Bear Umbra", "Shadowspear"),
-           ("Fanatic of Rhonas", "Gavel of the Righteous")]),
+           ("Birds of Paradise", "The Earth Crystal"), ("Berserk", "Gaea's Embrace"), ("Bear Umbra", "Shadowspear")]),
     ("8", [("Talon Gates of Madara", "Access Tunnel"), ("Dryad Arbor", "Forest"), ("Reliquary Tower", "Forest"),
            ("Witch's Clinic", "Roiling Canopy"), ("Rogue's Passage", "Forest")]),
     ("9", [("Nykthos, Shrine to Nyx", "Forest"), ("Boseiju, Who Endures", "Forest")]),
@@ -308,9 +307,10 @@ DECKS["Blor 1.10 base"] = swap_many(DECKS["Blor 1.9"],
                                     ["Forgotten Ancient", "Primal Bellow", "Hunter's Insight", "Rishkar's Expertise"],
                                     ["Root Snare", "Moment's Peace", "Constant Mists", "Loxodon Warhammer"])
 # Lista objetivo nueva (02/12 tarde): 1.10 base con Fog por Constant Mists, Conqueror's Flail por Nature's Claim y
-# Zopandrel por Commander's Plate. = paso 9.
+# Zopandrel por Commander's Plate. Hexhaven Invigorator por Fanatic of Rhonas (Juan 02/12: Fanatic está en Gorma
+# y no quiere proxy; Hexhaven le gusta). = paso 9.
 DECKS["Blor 1.10"] = swap_many(DECKS["Blor 1.10 base"],
-                               ["Constant Mists", "Nature's Claim", "Commander's Plate"],
-                               ["Fog", "Conqueror's Flail", "Zopandrel, Hunger Dominus"])
+                               ["Constant Mists", "Nature's Claim", "Commander's Plate", "Fanatic of Rhonas"],
+                               ["Fog", "Conqueror's Flail", "Zopandrel, Hunger Dominus", "Hexhaven Invigorator"])
 from collections import Counter as _C
 assert _C(DECKS["Blor física paso 9"]) == _C(DECKS["Blor 1.10"]), (_C(DECKS["Blor física paso 9"]) - _C(DECKS["Blor 1.10"]), _C(DECKS["Blor 1.10"]) - _C(DECKS["Blor física paso 9"]))
